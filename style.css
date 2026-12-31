@@ -14,7 +14,7 @@ h1{font-size:clamp(18px,1.5vw,23px);font-weight:800;letter-spacing:-.025em}
 .top nav{display:flex;gap:clamp(16px,2vw,30px);font-weight:500}
 @media (hover:hover){.top nav button:hover,.cmd:hover{color:var(--amber)}}
 .i{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.cmd{display:inline-flex;align-items:center;gap:9px;min-width:44px;min-height:44px;font-weight:700;white-space:nowrap}
+.cmd{flex:none;display:inline-flex;align-items:center;gap:9px;min-width:44px;min-height:44px;font-weight:700;white-space:nowrap}
 @media (hover:hover){.zoom:hover .i{transform:scale(1.16)}}
 @media (hover:hover){.under .cmd:hover .i{transform:scale(.84)}}
 @media (hover:hover){[data-act=next]:hover .i{transform:translateX(3px)}}

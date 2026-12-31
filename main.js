@@ -11,7 +11,7 @@ const setup = (names, o) => Object.assign(names, o);
 // tt : le titre posé dans l'image à l'ouverture, [texte, x, y, taille] ; absent quand l'œuvre porte déjà son nom
 const P = [
   { id: 'expo', t: "Portraits d'ici et d'ailleurs", d: 'Graphisme', m: 'Exposition, 2026', x: "Une exposition multimédia à EVE, la scène universitaire du Mans, du 29 juin au 3 juillet 2026 : les affiches, le livret, le plan de la salle et l'accrochage. Photos exposées : Isabelle\u00a0Raby.",
-    s: [['expo_affiches'], ['expo_photo'], setup(['expo_plan'], { bg: '#fff' }), ['expo_mur'], ['expo_visages'], ['expo_livret']] },
+    s: [['expo_affiches'], ['expo_photo'], setup(['expo_salle'], { bg: '#333232' }), ['expo_mur'], ['expo_visages'], ['expo_livret']] },
   { id: 'equinoxe', t: 'Equinoxe', d: 'Graphisme', m: 'Exposition, 2025', x: "«\u00a0Voyage vers l'inconscient\u00a0»\u00a0: une exposition sur le sommeil à l'IUT de Laval, le 25 mai 2025. Le logo en trou de serrure, deux affiches, un livret de douze doubles pages et ses trois couvertures. Projet de groupe, dont j'ai fait tout le graphisme.",
     s: [['equinoxe_affiches'], ['equinoxe_logo', 'equinoxe_serrure'], ['equinoxe_couvertures'], ['equinoxe_livret']] },
   { id: 'peach-fuzz', t: 'Peach Fuzz', d: '3D', m: 'Motion, 2023', x: "Une canette de soda modélisée et animée en 3D : un travail sur la lumière, les reflets et la simulation de fluides.",
