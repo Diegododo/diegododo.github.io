@@ -1,6 +1,6 @@
 // La séance : la pièce est rendue dans Blender (lampes / projecteur séparés) ;
 // l'écran qui descend, le faisceau et les projets sont calculés ici, en direct.
-import { Salon } from './son.js?v=4';
+import { Salon } from './son.js?v=5';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const img = n => `media/img/${n}.jpg`, vid = n => `media/video/${n}.mp4`;
@@ -11,31 +11,42 @@ const setup = (names, o) => Object.assign(names, o);
 // tt : le titre posé dans l'image à l'ouverture, [texte, x, y, taille] ; absent quand l'œuvre porte déjà son nom
 const P = [
   { id: 'expo', t: "Portraits d'ici et d'ailleurs", d: 'Graphisme', m: 'Exposition, 2026', x: "Une exposition multimédia à EVE, la scène universitaire du Mans, du 29 juin au 3 juillet 2026 : les affiches, le livret, le plan de la salle et l'accrochage. Photos exposées : Isabelle\u00a0Raby.",
+    n: ["Les affiches", "L'accrochage", "Le plan de la salle", "Le mur de photos", "Les portraits", "Le livret"],
     s: [['expo_affiches'], ['expo_photo'], setup(['expo_salle'], { bg: '#333232' }), ['expo_mur'], ['expo_visages'], ['expo_livret']] },
   { id: 'equinoxe', t: 'Equinoxe', d: 'Graphisme', m: 'Exposition, 2025', x: "«\u00a0Voyage vers l'inconscient\u00a0»\u00a0: une exposition sur le sommeil à l'IUT de Laval, le 25 mai 2025. Le logo en trou de serrure, deux affiches, un livret de douze doubles pages et ses trois couvertures. Projet de groupe, dont j'ai fait tout le graphisme.",
+    n: ["Les affiches", "Le logo", "Les couvertures", "Le livret"],
     s: [['equinoxe_affiches'], ['equinoxe_logo', 'equinoxe_serrure'], ['equinoxe_couvertures'], ['equinoxe_livret']] },
   { id: 'peach-fuzz', t: 'Peach Fuzz', d: '3D', m: 'Motion, 2023', x: "Une canette de soda modélisée et animée en 3D : un travail sur la lumière, les reflets et la simulation de fluides.",
-    tt: [['Peach', 44, 505, 172], ['Fuzz', 1010, 505, 172]], s: [{ v: 'peachfuzz_video' }, ['peachfuzz_img_2']] },
+    n: ["L'animation", "La scène dans Blender"],
+    s: [{ v: 'peachfuzz_video' }, ['peachfuzz_img_2']] },
   { id: 'maison-des-langues', t: 'Maison des langues', d: 'Graphisme', m: 'Réseaux sociaux, 2026', x: "La refonte des réseaux sociaux de la Maison des langues de l'université du Mans : une même famille de posts pour les cours, les horaires et les événements, et des modèles prêts à remplir.",
+    n: ["Sur téléphone", "Les posts", "Les modèles à remplir"],
     s: [['mdl_telephones'], ['mdl_russe', 'mdl_francophonie', 'mdl_inscriptions'], ['mdl_horaires', 'mdl_programme', 'mdl_retour']] },
   { id: 'leb', t: 'Web doc LEB', d: 'Web', m: 'Webdocumentaire, 2024', x: "Un webdocumentaire interactif tourné dans l'atelier d'un artiste : une interface qui se parcourt comme un récit, avec mes propres images.",
-    tt: [['Web doc', 72, 590, 300], ['LEB', 72, 840, 300]], dim: .5, s: [{ v: 'leb_video_1' }, { v: 'leb_video_2', a: 1 }] },
+    n: ["Dans l'atelier", "La vidéo"],
+    s: [{ v: 'leb_video_1' }, { v: 'leb_video_2', a: 1 }] },
   { id: 'frank-ocean', t: 'Frank Ocean', d: 'Web', m: 'Webdesign, 2025', x: "Un webdesign complet autour de Frank Ocean : retranscrire l'esthétique de l'artiste dans une interface immersive, du premier écran aux transitions.",
+    n: ["Le site en mouvement", "Les écrans"],
     s: [{ v: 'frank_video' }, setup(['frank_pages'], { bg: '#1e1e1e', cols: 3, cell: [332, 187], pages: [[68, 216], [498, 331], [498, 89], [867, 331], [867, 89], [1235, 89], [1235, 331], [1604, 331], [1604, 89]] })] },
   { id: 'tyler', t: 'Tyler, The Creator', d: 'Graphisme', m: 'Affiches, 2023', x: "Une série de posters typographiques en hommage à l'univers de Tyler, The Creator : couleurs saturées, compositions déséquilibrées et texture papier.",
+    n: ["Les affiches", "Quatre albums"],
     s: [['tyler_img_1', 'tyler_img_2'], ['tyler_img_3']] },
   { id: 'ile', t: 'Île', d: '3D', m: 'Modélisation, 2023', x: "Une île en 3D, sa cabane, ses sapins et son lagon : un exercice sur la lumière et sur les échelles de taille.",
-    tt: [['Île', 64, 610, 400]], stay: 1, ink: '#10323a', s: [setup(['ile_img_2'], { right: '#8fc3df' }), { v: 'ile_video' }, ['ile_img_3', 'ile_img_2']] },
+    n: ["La scène dans Blender", "Du modèle au rendu"],
+    s: [{ v: 'ile_video' }, ['ile_img_3', 'ile_img_2']] },
   { id: 'cinematheque', t: 'Live La Cinémathèque', d: 'Vidéo', m: 'Captation en direct, 2023', x: "La captation et la réalisation en direct de l'émission La Cinémathèque, depuis la régie multicaméra.",
-    tt: [['Live La', 72, 650, 206], ['Cinémathèque', 72, 838, 206]], dim: .5, s: [['live_img_1'], ['live_cover']], l: [["Voir l'émission", 'yt:vwkQ62LNXZo?start=28']] },
+    n: ["Le plateau", "La régie"],
+    s: [['live_img_1'], ['live_cover']], l: [["Voir l'émission", 'yt:vwkQ62LNXZo?start=28']] },
   { id: 'atelier-chiron', t: 'Atelier Chiron', d: 'Graphisme', m: 'Réseaux sociaux', x: "L'Instagram de l'Atelier Chiron, de bout en bout : une identité de publication cohérente, les vignettes, la rédaction des posts et la stratégie de contenu.",
-    tt: [['Atelier', 72, 600, 290], ['Chiron', 72, 840, 290]], dim: .5, s: [['atelier_img_1', 'atelier_img_2', 'atelier_img_3'], ['atelier_cover']] },
+    n: ["Les publications", "Les 75 ans"],
+    s: [['atelier_img_1', 'atelier_img_2', 'atelier_img_3'], ['atelier_cover']] },
   { id: 'ux-ui', t: "Le métier d'UX/UI designer", d: 'Vidéo', m: 'Montage, 2024', x: "Le métier d'UX/UI designer, de la recherche utilisateur au prototypage, porté par un montage rythmé et des animations.",
-    tt: [['Le métier', 52, 420, 140], ["d'UX/UI", 52, 546, 140], ['designer', 52, 672, 140]], ink: '#1b1200', stay: 1, s: [{ v: 'videometier_video', a: 1, right: '#e3b332' }] },
+    s: [{ v: 'videometier_video', a: 1, bg: '#e3b332' }] },
   { id: 'nwa', t: 'N.W.A Legacy', d: 'Web', m: 'Webdocumentaire', x: "La maquette d'un webdocumentaire sur l'histoire de N.W.A : une ambiance brute, en noir et blanc, inspirée des rues de Compton.",
+    n: ["Le site en mouvement", "Les écrans"],
     s: [{ v: 'nwa_video' }, setup(['nwa_pages'], { bg: '#e0e0e0', cols: 3, cell: [314, 177], pages: [[73, 304], [421, 304], [768, 304], [1115, 304], [1115, 62], [1115, 547]] })] },
   { id: 'affiches', t: 'Affiches statistiques', d: 'Graphisme', m: 'Data design', x: "La peine de mort aux États-Unis, les difficultés de lecture chez les jeunes Français : deux affiches pour rendre une donnée complexe lisible au premier coup d'œil.",
-    tt: [['Affiches', 72, 600, 270], ['statistiques', 72, 830, 270]], dim: .55, s: [['affiches_img_1', 'affiches_img_2']] },
+    s: [['affiches_img_1', 'affiches_img_2']] },
   { id: 'coconniere', t: "Triangle d'or de la Coconnière", d: 'Graphisme', m: 'Identité, 2024', x: "L'identité visuelle et les supports de communication d'un lieu de patrimoine à Laval, avec une direction artistique d'aujourd'hui.",
     s: [['coconniere_cover']], l: [['Visiter le site', 'http://triangledor-coconniere-laval.fr/index.html'], ['Voir la vidéo', 'yt:QeHsNN7BtP4']] },
 ];
@@ -45,8 +56,8 @@ const FILM = [{ title: 1 }]; P.forEach(p => { p.at = FILM.length; p.s.forEach((s
 /* ------------------------------------------------ cotes communes avec blender/seance.py (mètres) */
 const SW = 2.08, SH = 1.17, SZ = 1.72, SY = -.075, EDGE = .04, ZB1 = SZ - SH / 2 - EDGE, ZB0 = 2.375;
 const CAMS = {
-  land: { loc: [-.42, -4.6, 1.33], tgt: [.03, 0, 1.44], ar: 16 / 9, k: [36 / 39.5, 36 / 39.5 * 9 / 16], lens: [.13, -3.2, 1.12], crop: [.7571429, 1, .0293651, .5539683] },
-  port: { loc: [-.2, -5.6, 1.35], tgt: [0, 0, 1.1], ar: 1080 / 2376, k: [36 / 34 * 1080 / 2376, 36 / 34], lens: [.26, -3.2, .86], crop: [.7694444, .9685185, .2769360, .4861111] },
+  land: { loc: [-.42, -4.6, 1.33], tgt: [.03, 0, 1.44], ar: 16 / 9, k: [36 / 39.5, 36 / 39.5 * 9 / 16], lens: [.13, -3.2, 1.12], crop: [.7571429, 1, .0293651, .5539683], deck: [.3214286, .4598214, .1079365, .2095238] },
+  port: { loc: [-.2, -5.6, 1.35], tgt: [0, 0, 1.1], ar: 1080 / 2376, k: [36 / 34 * 1080 / 2376, 36 / 34], lens: [.26, -3.2, .86], crop: [.7694444, .9685185, .2769360, .4861111], deck: [.2277778, .437963, .4057239, .4436027] },
 };
 const V = { sub: (a, b) => a.map((x, i) => x - b[i]), dot: (a, b) => a.reduce((s, x, i) => s + x * b[i], 0), nor: a => { const l = Math.hypot(...a); return a.map(x => x / l); }, cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]] };
 for (const c of Object.values(CAMS)) { c.f = V.nor(V.sub(c.tgt, c.loc)); c.r = V.nor(V.cross(c.f, [0, 0, 1])); c.u = V.cross(c.r, c.f); }
@@ -61,7 +72,7 @@ if (!gl) { simple(); throw new Error('WebGL 2 indisponible : version simple affi
 // version de secours : les mêmes projets, en page qui défile
 function simple() {
   const el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k); return e; };
-  root.classList.add('simple'); $$('.room,.ring,.near,.bar').forEach(e => e.hidden = true);
+  root.classList.add('simple'); $$('.room,.ring,.near,.vues,.bar').forEach(e => e.hidden = true);
   document.body.append(el('main', {}, el('p', { className: 'intro', textContent: 'Graphisme, web, vidéo et 3D' }), ...P.map(p => el('article', { id: p.id }, el('h2', { textContent: p.t }), el('p', { className: 'meta', textContent: `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` }), el('p', { textContent: p.x }),
     el('p', { className: 'links' }, ...(p.l || []).map(([t, u]) => el('a', { textContent: t, href: u.startsWith('yt:') ? `https://youtu.be/${u.slice(3)}` : u, target: '_blank', rel: 'noopener' }))),
     ...p.s.flatMap(s => s.v ? [el('video', { src: vid(s.v), controls: true, preload: 'metadata', playsInline: true })] : s.map(n => el('img', { src: img(n), loading: 'lazy', alt: p.t })))))));
@@ -72,9 +83,9 @@ const VS = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`;
 const FS = `#version 300 es
 precision highp float;precision highp sampler2D;
-uniform sampler2D L0,L1,P1,MK,RL,RP,TA,TB;
-uniform vec2 res,vc,vs,K;uniform vec3 cam,F,R,U,lens;uniform vec4 crop;
-uniform float zb,lamps,on,time,roll,shift,speed,focus,reel,calm;
+uniform sampler2D L0,L1,P1,MK,RL,RP,TA,TB,DL,DP,DH;
+uniform vec2 res,vc,vs,K;uniform vec3 cam,F,R,U,lens;uniform vec4 crop,deck;
+uniform float zb,lamps,on,time,roll,shift,speed,focus,reel,calm,arm,disc,lat;
 out vec4 o;
 const float SW=${SW},SH=${SH},SZ=${SZ},SY=${SY},EDGE=${EDGE},ZB1=${ZB1},ZB0=${ZB0};
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
@@ -88,35 +99,46 @@ vec3 dirOf(vec2 q){vec2 n=(q-.5)*K;return F+R*n.x+U*n.y;}
 vec2 plate(vec3 p){vec3 d=p-cam;float z=dot(d,F);return vec2(dot(d,R),dot(d,U))/z/K+.5;}
 // la pellicule : image en cours, barre noire, image suivante
 vec3 film(vec2 uv,float lod){
- float gap=.07,v=uv.y-shift*(1.+gap);bool nx=v<-gap*.5;if(nx)v+=1.+gap;
- float a=smoothstep(-.004,.004,v)*smoothstep(-.004,.004,1.-v);vec2 q=vec2(uv.x,1.-clamp(v,0.,1.));
+ float gap=.07,v=(lat>.5?1.-uv.x:uv.y)-shift*(1.+gap);bool nx=v<-gap*.5;if(nx)v+=1.+gap;
+ float a=smoothstep(-.004,.004,v)*smoothstep(-.004,.004,1.-v);float k=1.-clamp(v,0.,1.);vec2 q=lat>.5?vec2(k,1.-uv.y):vec2(uv.x,k);
  return (nx?textureLod(TB,q,lod):textureLod(TA,q,lod)).rgb*a;}
 vec3 reelD(sampler2D T,vec2 q){
  vec2 c=(q-crop.xz)/(crop.yw-crop.xz);if(c.x<0.||c.y<0.||c.x>1.||c.y>1.)return vec3(0);
  float i=mod(reel,10.),a=floor(i),b=mod(a+1.,10.);vec2 e=vec2(.004,.004);c=clamp(c,e,1.-e);vec2 g=vec2(c.x,1.-c.y);
  #define CELL(n) texture(T,(g+vec2(mod(n,5.),floor(n/5.)))/vec2(5.,2.)).rgb
  float w=min(min(c.x,1.-c.x),min(c.y,1.-c.y));return (mix(CELL(a),CELL(b),fract(i))-CELL(0.))*smoothstep(0.,.04,w);}
+// la platine : le bras (images 1 à 9) et le disque (9 à 20) bougent chacun à leur rythme par-dessus l'image fixe
+vec3 deckD(sampler2D T,vec2 q){
+ vec2 c=(q-deck.xz)/(deck.yw-deck.xz);if(c.x<0.||c.y<0.||c.x>1.||c.y>1.)return vec3(0);
+ vec2 e=vec2(.004,.008),g=clamp(c,e,1.-e);g.y=1.-g.y;
+ #define DK(n) texture(T,(g+vec2(mod(n,7.),floor((n)/7.+.001)))/vec2(7.,3.)).rgb
+ float a=1.+arm*8.,b=min(floor(a),8.),i=mod(disc,12.),j=floor(i),w=min(min(c.x,1.-c.x),min(c.y,1.-c.y)*.5);
+ return (mix(DK(b),DK(b+1.),a-b)-DK(0.)+mix(DK(9.+j),DK(9.+mod(j+1.,12.)),i-j)-DK(9.))*smoothstep(0.,.014,w);}
 void main(){
  vec2 s=gl_FragCoord.xy/res,q=vc+(s-.5)*vs;vec3 d=dirOf(q);vec3 w=cam+d*((SY-cam.y)/d.y);float x=w.x,z=w.z;
  float off=zb-ZB1,down=1.-clamp(off/(ZB0-ZB1),0.,1.);
  vec3 mk=texture(MK,tp(q)).rgb;
  /* --- pièce sous les lampes, l'écran à sa hauteur du moment --- */
  vec3 a0=texture(L0,tp(q)).rgb,a1=texture(L1,tp(q)).rgb;
- float m=mix(down,smoothstep(zb-.22,zb+.1,z),smoothstep(ZB1-.35,ZB1-.05,z));
+ const float HB=2.386;                                             // bord bas du carter : la toile, la barre et l'anneau passent derrière
+ if(down>.001&&down<.999&&z<HB){                                   // la barre et l'anneau d'origine sont effacés du fond : on prend le mur juste en dessous
+  float ax=abs(x),rg=(1.-smoothstep(.06,.075,ax))*smoothstep(2.185,2.2,z),br=smoothstep(2.33,2.345,z)*(1.-smoothstep(SW*.5+EDGE+.07,SW*.5+EDGE+.09,ax));
+  a0=mix(a0,texture(L0,tp(plate(vec3(x,SY,z-.06)))).rgb,br);a0=mix(a0,texture(L0,tp(plate(vec3(x,SY,z-.18)))).rgb,rg);}
+ float m=mix(down,smoothstep(zb-.22,zb+.1,z),smoothstep(ZB1-.36,ZB1-.2,z));   // au-dessus de ZB1-.2, le mur vient de l'image écran relevé : l'anneau d'arrivée n'y figure pas
  vec3 c=mix(a0,a1,down>.999?1.:down<.001?0.:m);
  if(down>.001&&down<.999){
   // toile déroulée
   float pz=fwidth(z);vec3 fb=a1;float top=SZ+SH*.5;if(z>top-.012&&z<top+off)fb=texture(L1,tp(plate(vec3(x,SY,top-.02)))).rgb;
   c=mix(a0,c,smoothstep(.0,.02,down));
-  float inX=smoothstep(-pz,pz,SW*.5+EDGE-abs(x)),A=inX*smoothstep(-pz,pz,z-zb-EDGE)*step(z,ZB0+.02)*(1.-mk.r);
-  // la barre, l'anneau et le bord noir glissent avec la toile
-  c=mix(c,a0,step(zb-.2,z)*step(z,zb+EDGE)*step(abs(x),SW*.5+EDGE+.06)*(1.-mk.r));
-  c*=1.-.35*inX*smoothstep(zb-.16,zb-.02,z)*step(z,zb);
+  float inX=smoothstep(-pz,pz,SW*.5+EDGE-abs(x)),A=inX*smoothstep(-pz,pz,z-zb-EDGE)*(1.-smoothstep(-pz,pz,z-HB))*(1.-mk.r);
+  // la barre, l'anneau et le bord noir glissent avec la toile (au repos le carter cache ce bord : il vient de l'image écran baissé)
+  c=mix(c,a0,step(zb-.2,z)*step(z,min(zb+EDGE,HB))*step(abs(x),SW*.5+EDGE+.06)*(1.-mk.r));
+  c*=1.-.35*inX*smoothstep(zb-.16,zb-.02,z)*step(z,zb)*smoothstep(0.,.12,down);
   c=mix(c,fb,A);
   float zz=z-off;if(zz<ZB1+EDGE&&zz>ZB1-.2&&abs(x)<SW*.5+EDGE+.06){vec2 q1=plate(vec3(x,SY,zz)),q0=plate(vec3(x,SY,zz+ZB0-ZB1));vec3 k=texture(MK,tp(q1)).rgb;
-   c=mix(c,mix(texture(L0,tp(q0)).rgb,texture(L1,tp(q1)).rgb,smoothstep(0.,.5,down)),clamp(k.g+k.b,0.,1.));}
+   c=mix(c,mix(texture(L0,tp(q0)).rgb,texture(L1,tp(q1)).rgb,max(smoothstep(0.,.5,down),step(ZB1,zz))),clamp(k.g+k.b,0.,1.)*(1.-smoothstep(-pz,pz,z-HB)));}
  }
- c+=reelD(RL,q);
+ c+=reelD(RL,q)+mix(deckD(DH,q),deckD(DL,q),down);
  vec3 col=lin(max(c,0.))*lamps*pow(vec3(1.,.84,.66),vec3(1.-lamps));
  /* --- projecteur --- */
  if(on>.001){
@@ -125,7 +147,7 @@ void main(){
   vec2 e=smoothstep(-pw,pw,uv)*smoothstep(-pw,pw,1.-uv);float inside=e.x*e.y*(1.-mk.r);
   vec2 far=max(-uv,uv-1.);float near=step(max(far.x*SW,far.y*SH),.02);
   // rebond : chaque coin de la pièce prend la couleur du côté de l'image le plus proche
-  vec3 p=lin(max(texture(P1,tp(q)).rgb+reelD(RP,q),0.))/6.*4.;
+  vec3 p=lin(max(texture(P1,tp(q)).rgb+reelD(RP,q)+deckD(DP,q),0.))/6.*4.;
   vec2 bu=clamp(uv,.16,.84);vec3 near3=film(bu,8.),avg=(film(vec2(.25,.5),9.)+film(vec2(.75,.5),9.))*.5;
   vec3 bounce=lin(mix(avg,near3,.65));bounce=mix(bounce,vec3(.5,.42,.34),mk.r*.75);
   col+=p*bounce*on*1.7*(1.-near*(1.-mk.r));
@@ -133,7 +155,7 @@ void main(){
   vec3 im=vec3(0);float ll=max(0.,log2(max(pw.x*1600.,pw.y*900.)))+focus;vec2 cc=(uv-.5);
   if(inside>.001){
    vec2 ca=cc*dot(cc,cc)*(.0016+focus*.0022);
-   if(abs(speed)>.002){for(int i=0;i<7;i++){vec2 g=uv+weave+vec2(0,(float(i)/6.-.5)*speed);im+=lin(film(g,ll));}im/=7.;}
+   if(abs(speed)>.002){for(int i=0;i<7;i++){vec2 g=uv+weave+(lat>.5?vec2(-1,0):vec2(0,1))*(float(i)/6.-.5)*speed;im+=lin(film(g,ll));}im/=7.;}
    else im=vec3(lin(film(uv+weave+ca,ll)).r,lin(film(uv+weave,ll)).g,lin(film(uv+weave-ca,ll)).b);
    im+=.055*lin(film(clamp(uv,.02,.98),ll+5.));                       // halo de l'objectif
    float weft=.985+.03*n3(vec3(uv*vec2(900.,500.),1.));              // trame de la toile
@@ -166,7 +188,7 @@ function initGL() {
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
   for (let i = 0, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
-  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP', 'TA', 'TB'].forEach((n, i) => {
+  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP', 'TA', 'TB', 'DL', 'DP', 'DH'].forEach((n, i) => {
     const t = tex[n] = { t: gl.createTexture(), i, mip: n[0] === 'T' }; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t.t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, t.mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
@@ -180,7 +202,7 @@ const cache = new Map(), fetchImg = src => { const i = new Image(); i.src = src;
 const load = src => { if (!cache.has(src)) { const q = fetchImg(src).catch(() => new Promise(r => setTimeout(r, 400)).then(() => fetchImg(src))); q.catch(() => cache.delete(src)); cache.set(src, q); } return cache.get(src); };
 
 /* ------------------------------------------------ état */
-const S = { zb: ZB0, lamps: 1, on: 0, shift: 0, speed: 0, focus: 0, reel: 0, reelV: 0, near: 0, side: 0, more: 0 };
+const S = { zb: ZB0, lamps: 1, on: 0, shift: 0, lat: 0, speed: 0, focus: 0, reel: 0, reelV: 0, near: 0, side: 0, more: 0, arm: 0, disc: 0, discV: 0, card: 0 };
 let C = CAMS.land, which = '', cur = 0, busy = false, queued = null, up_ = true, video = null, sound = false, mode = 'up';
 const E = { out: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, lin: t => t, in: t => t * t };
 const anims = new Map();
@@ -191,9 +213,9 @@ const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 80) : ms))
 const view = { c: [.5, .5], s: [1, 1] }; let panel = 0, cadre = [[0, 1], [0, 1]];   // cadre : montée de la pièce (px) et rapprochement, description repliée puis dépliée
 async function plates(w) {
   which = w; C = CAMS[w];
-  const im = await Promise.all(['L0', 'L1', 'P1', 'MASK', 'RL', 'RP'].map(k => load(`media/seance/${w}_${k}.webp`))); if (which !== w) return;
-  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP'].forEach((n, i) => up(n, im[i]));
-  gl.uniform3fv(U.cam, C.loc); gl.uniform3fv(U.F, C.f); gl.uniform3fv(U.R, C.r); gl.uniform3fv(U.U, C.u); gl.uniform2fv(U.K, C.k); gl.uniform3fv(U.lens, C.lens); gl.uniform4fv(U.crop, C.crop);
+  const im = await Promise.all(['L0', 'L1', 'P1', 'MASK', 'RL', 'RP', 'TL', 'TP', 'TH'].map(k => load(`media/seance/${w}_${k}.webp`))); if (which !== w) return;
+  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP', 'DL', 'DP', 'DH'].forEach((n, i) => up(n, im[i]));
+  gl.uniform3fv(U.cam, C.loc); gl.uniform3fv(U.F, C.f); gl.uniform3fv(U.R, C.r); gl.uniform3fv(U.U, C.u); gl.uniform2fv(U.K, C.k); gl.uniform3fv(U.lens, C.lens); gl.uniform4fv(U.crop, C.crop); gl.uniform4fv(U.deck, C.deck);
 }
 const full = () => Math.min(devicePixelRatio || 1, 2, 2880 / innerWidth); let scale = full(), ratio = 1;
 function resize() {
@@ -201,6 +223,7 @@ function resize() {
   cv.width = Math.round(w * scale); cv.height = Math.round(h * scale); gl.viewport(0, 0, cv.width, cv.height);
   if (p !== which) { const ok = plates(p); layout(); return ok; } layout();
 }
+const above = () => (chezMoi ? 46 : 96) + ($('.disque p').textContent ? 28 : 0);   // de près, la rangée passe au-dessus du lecteur
 function frame() {
   const v = innerWidth / innerHeight, a = C.ar, wide = v > a, [lift, zoom] = [0, 1].map(i => cadre[0][i] + (cadre[1][i] - cadre[0][i]) * S.more);
   const s0 = (wide ? [1, a / v] : [v / a, 1]).map(x => x * zoom);
@@ -208,32 +231,38 @@ function frame() {
   const cl = (c, s) => Math.max(s / 2, Math.min(1 - s / 2, c));
   const c0 = [cl(C === CAMS.land ? .5 + (mid[0] - .5) * .6 : .5, s0[0]), cl(C === CAMS.land ? mid[1] - .02 : mid[1] - .04 - lift / innerHeight * s0[1], s0[1])];
   // de près : l'écran occupe presque toute la fenêtre, au-dessus des boutons
-  const low = Math.min(.875, 1 - 70 / innerHeight), k = Math.max(sz[0] / s0[0] / .94, sz[1] / s0[1] / (low - .055)), s1 = [s0[0] * k, s0[1] * k], n = S.near;
+  const low = Math.min(.875, 1 - (70 + above() * S.card) / innerHeight), k = Math.max(sz[0] / s0[0] / .94, sz[1] / s0[1] / (low - .055)), s1 = [s0[0] * k, s0[1] * k], n = S.near;
   const g = k < 1 ? k ** n : 1, e = k < 1 ? (1 - g) / (1 - k) : 0; view.s = [s0[0] * g, s0[1] * g]; const aim = [mid[0], mid[1] - s1[1] * (.5 - (low + .055) / 2)]; view.c = [0, 1].map(i => c0[i] + (aim[i] - c0[i]) * e);
   // liste ouverte : la caméra se décale pour laisser l'écran entier à côté du panneau
   if (S.side > 0) view.c[0] += (mid[0] - ((innerWidth - panel) / 2 / innerWidth - .5) * view.s[0] - view.c[0]) * S.side;
 }
 const toPx = p => { const q = toPlate(C, p); return [((q[0] - view.c[0]) / view.s[0] + .5) * innerWidth, (.5 - (q[1] - view.c[1]) / view.s[1]) * innerHeight]; };
-const ring = $('.ring'), near = $('.near'), zoom = $('.zoom'); let zoomW = 0, zoomY = 0;
+const ring = $('.ring'), near = $('.near'), zoom = $('.zoom'), deck = $('.platine'), card = $('.disque'), vues = $('.vues'); let zoomW = 0, zoomY = 0, ctlX = 0, pad = 0;
 function place() {
   const r = toPx([0, SY, S.zb - .125]), mix = (p, q) => p + (q - p) * S.near; ring.style.transform = `translate(${r[0]}px,${r[1]}px)`;
   const a = toPx([-SW / 2, SY, SZ + SH / 2]), b = toPx([SW / 2, SY, SZ - SH / 2]); near.style.cssText = `left:${a[0]}px;top:${a[1]}px;width:${b[0] - a[0]}px;height:${b[1] - a[1]}px`;
-  // « Voir en grand » pend au coin de l'écran ; de près, il prend la place de l'anneau. Sur téléphone, il est dans la barre
-  zoom.style.transform = C === CAMS.port ? '' : `translate(${mix(b[0] - zoomW, (a[0] + b[0] - zoomW) / 2)}px,${Math.min(toPx([0, SY, SZ - SH / 2 - .045])[1], zoomY)}px)`;
+  const [dx, dX, dy, dY] = C.deck, px = (x, y) => [((x - view.c[0]) / view.s[0] + .5) * innerWidth, (.5 - (y - view.c[1]) / view.s[1]) * innerHeight], d0 = px(dx, dY), d1 = px(dX, dy);
+  deck.style.cssText = `left:${d0[0]}px;top:${Math.min(d0[1], (d0[1] + d1[1]) / 2 - 24)}px;width:${d1[0] - d0[0]}px;height:${Math.max(48, d1[1] - d0[1])}px`;
+  // sous l'écran, la rangée des images du projet, puis « Voir en grand » ; de près, la rangée se pose en bas de la fenêtre. Sur téléphone, elle passe sous l'anneau et « Voir en grand » est dans la barre
+  const port = C === CAMS.port, x0 = port ? 16 : mix(a[0], pad), x1 = port ? innerWidth - 16 : mix(b[0], ctlX - 28), y = port ? toPx([0, SY, ZB1 - .165])[1] : mix(Math.min(toPx([0, SY, SZ - SH / 2 - .045])[1], zoomY), zoomY - above() * S.card);
+  vues.style.cssText = `transform:translate(${x0}px,${y}px);width:${x1 - x0 - (port ? 0 : zoomW + 16)}px;--demi:${(b[0] - a[0]) / 2 - 34}px`; zoom.style.transform = port ? '' : `translate(${x1 - zoomW}px,${y}px)`;
 }
 
+const disque = { on: false, api: null, i: 0, playing: false, hush: false, t: 0, late: 0 };
 // le texte ne passe jamais devant l'écran : on mesure la fiche la plus longue, puis l'écran remonte (téléphone) ou la fiche se range à sa gauche (fenêtre basse) ; à défaut, la description s'efface
 function layout() {
-  const bar = $('.bar'), ctl = $('.ctl').getBoundingClientRect(), port = C === CAMS.port, probe = $('.now').cloneNode(true); probe.classList.add('probe'); probe.removeAttribute('aria-live'); probe.setAttribute('aria-hidden', 'true'); bar.append(probe);
-  zoomW = zoom.offsetWidth; zoomY = ctl.bottom - zoom.offsetHeight;
-  const tall = open => Math.max(...P.map(p => { $('h2', probe).textContent = p.t; $('.meta', probe).textContent = `${p.d}, ${p.m} (1\u00a0sur\u00a09)`; describe(p, open, $('.desc', probe)); $('.links', probe).replaceChildren(...(p.l || []).map(l => l[0]).map(t => { const e = document.createElement('a'); e.textContent = t; return e; })); return probe.offsetHeight; }));
-  const rest = () => { const { near: n, side } = S; S.near = S.side = 0; frame(); const a = toPx([-SW / 2, SY, SZ + SH / 2 + .13]), b = toPx([SW / 2, SY, SZ - SH / 2 - .03]); S.near = n; S.side = side; frame(); return { left: a[0], top: a[1], bottom: b[1] }; };
+  const port = C === CAMS.port; cadre = [[0, 1], [0, 1]]; { const { near: n, side } = S; S.near = S.side = 0; frame(); S.near = n; S.side = side; root.classList.toggle('deck-low', !port && (C.deck[2] + C.deck[3]) / 2 < view.c[1] - view.s[1] / 2 + .02); }   // fenêtre basse : la platine sort du cadre, un bouton la remplace
+  const lying = !port && innerHeight < 480; root.classList.toggle('no-deck', lying); if (lying && disque.on) return stopDisc();   // téléphone couché : pas la place pour le lecteur
+  const bar = $('.bar'), ctl = $('.ctl').getBoundingClientRect(), probe = $('.now').cloneNode(true); probe.classList.add('probe'); probe.removeAttribute('aria-live'); probe.setAttribute('aria-hidden', 'true'); bar.append(probe);
+  zoomW = zoom.offsetWidth; zoomY = ctl.bottom - zoom.offsetHeight; ctlX = ctl.left; pad = probe.offsetLeft;
+  const tall = open => Math.max(...P.map(p => { $('h2', probe).textContent = p.t; $('.meta', probe).textContent = `${p.d}, ${p.m}`; describe(p, open, $('.desc', probe)); $('.links', probe).replaceChildren(...(p.l || []).map(l => l[0]).map(t => { const e = document.createElement('a'); e.textContent = t; return e; })); return probe.offsetHeight; }));
+  const rest = open => { const { near: n, side } = S; S.near = S.side = 0; frame(); const a = toPx([-SW / 2, SY, SZ + SH / 2 + .13]), b = toPx([SW / 2, SY, SZ - SH / 2 - .03]); S.near = n; S.side = side; frame(); return { left: a[0], top: a[1], bottom: open ? b[1] : toPx([0, SY, port ? ZB1 - .165 : SZ - SH / 2 - .045])[1] + 44 }; };
   root.classList.remove('gutter', 'tight');
   if (port) {
-    const h = $('.top h1').getBoundingClientRect().bottom + 10;
+    const h0 = $('.top h1').getBoundingClientRect().bottom + 10, h = h0 + (!disque.on ? 0 : chezMoi ? 36 : 92); card.style.cssText = chezMoi ? `left:16px;right:16px;top:${h0 - 8}px` : `left:16px;width:280px;top:${h0}px`;
     const best = [false, true].map(open => {               // la caméra se rapproche un peu si la pièce ne peut plus monter ; on garde le cadrage qui laisse le plus de place
       const free = ctl.top - 10 - 14, need = tall(open); let top = 0, c = [0, 1];
-      for (let z = 1; z > .85; z -= .02) { cadre = [[0, z], [0, z]]; const a = rest(), l = Math.max(0, Math.min(a.bottom - free + need, a.top - h)); cadre = [[l, z], [l, z]]; const left = free - rest().bottom; if (left > top + 1) { top = left; c = [l, z]; } if (left >= need - 1) break; }
+      for (let z = 1; z > .85; z -= .02) { cadre = [[0, z], [0, z]]; const a = rest(open), l = Math.max(0, Math.min(a.bottom - free + need, a.top - h)); cadre = [[l, z], [l, z]]; const left = free - rest(open).bottom; if (left > top + 1) { top = left; c = [l, z]; } if (left >= need - 1) break; }
       room = open ? top : 0; return c;
     });
     cadre = best;
@@ -242,13 +271,16 @@ function layout() {
     if (o > 0) { const g = a.left - probe.offsetLeft - 22; root.style.setProperty('--gutter', `${g}px`); if (g >= 230) { root.classList.add('gutter'); if (tall(true) < innerHeight - 100) o = 0; } }
     if (o > 0) { root.classList.remove('gutter'); root.classList.add('tight'); }
   }
+  if (!port) {                                            // le lecteur se range sous la platine, entre la fiche et les boutons
+    frame(); const l = Math.max(((C.deck[0] - view.c[0]) / view.s[0] + .5) * innerWidth, probe.getBoundingClientRect().right + 20), w = Math.min(chezMoi ? 430 : 280, ctl.left - 20 - l); card.style.cssText = `left:${Math.min(l, ctl.left - 20 - Math.max(w, 250))}px;width:${Math.max(w, 250)}px;bottom:${chezMoi ? innerHeight - ctl.bottom : 14}px`;
+  }
   probe.remove(); frame(); place(); describe(told);
 }
 
 // la description : entière sur ordinateur, deux lignes et « Voir plus » sur téléphone
 let more = false, told = null, room = 0;
 function describe(p, open = more, el = $('.now .desc')) {
-  const t = p ? p.x : 'Affiches, sites, vidéos et 3D. Fais glisser pour passer les projets.'; el.classList.remove('open', 'long'); el.style.maxHeight = ''; el.textContent = t; if (C !== CAMS.port || !p) return;
+  const t = p ? p.x : 'Affiches, sites, vidéos et 3D. Glisse vers le haut pour passer d\'un projet à l\'autre.'; el.classList.remove('open', 'long'); el.style.maxHeight = ''; el.textContent = t; if (C !== CAMS.port || !p) return;
   const two = parseFloat(getComputedStyle(el).lineHeight) * 2.5, fits = () => el.offsetHeight <= two; if (fits()) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'more'; b.textContent = open ? 'Voir moins' : 'Voir plus'; b.setAttribute('aria-expanded', open); b.onclick = unfold;
   if (open) {
@@ -260,7 +292,7 @@ function describe(p, open = more, el = $('.now .desc')) {
   while (lo < hi) { const m = (lo + hi + 1) >> 1; cut(m); if (fits()) lo = m; else hi = m - 1; } cut(lo);
 }
 function unfold() {
-  const el = $('.now .desc'), h0 = el.offsetHeight, ms = calm ? 1 : 420; more = !more; describe(told); el.scrollTop = 0; $('.more', el)?.focus({ preventScroll: true }); tween('more', more ? 1 : 0, ms);
+  const el = $('.now .desc'), h0 = el.offsetHeight, ms = calm ? 1 : 420; more = !more; root.classList.toggle('deplie', more); describe(told); el.scrollTop = 0; $('.more', el)?.focus({ preventScroll: true }); tween('more', more ? 1 : 0, ms);
   el.animate([{ height: `${h0}px`, overflow: 'hidden' }, { height: `${el.offsetHeight}px`, overflow: 'hidden' }], { duration: ms, easing: 'cubic-bezier(.65,0,.35,1)' });
 }
 
@@ -268,13 +300,22 @@ function unfold() {
 const W = 1600, H = 900, mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
 const pageA = mk(), gA = pageA.getContext('2d'); const font = (w, s) => `${w} ${s}px "Schibsted Grotesk"`;
 function lines(g, txt, max) { const out = []; let l = ''; for (const w of txt.split(' ')) { const t = l ? l + ' ' + w : w; if (g.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } out.push(l); return out; }
-function titleCard(g) {
-  g.fillStyle = '#ffedd0'; g.fillRect(0, 0, W, H); g.fillStyle = '#150904'; g.letterSpacing = '-19px'; g.font = font(800, 372);
-  g.fillText('Diego', 62, 344); g.fillText('Chauvet', 62, 660); g.letterSpacing = '-1px'; g.font = font(500, 52); g.fillText('Graphisme, web, vidéo et 3D', 84, 812);
+// l'accueil : la devanture d'un cinéma hollywoodien, modélisée pour le site (outils/facade.py, puis outils/tirage.py). Quatre photos de la même façade : marquise éteinte, néons seuls, puis tout allumé avec une ampoule sur deux.
+const SIGN = ['eteinte', 'neons', 'a', 'b'], sign = []; let signKey = '';
+const signLoad = async () => { if (!sign.length) { const l = await Promise.all(SIGN.map(n => load(`media/accueil/cine_${n}.jpg`))); sign.splice(0, 9, ...l); } };
+// l'allumage : les néons accrochent au deuxième essai, puis le panneau ; jamais plus de trois éclats par seconde
+const NEON = [[.35, 1], [.45, .1], [.8, 1]], PANEL = [[1.35, 1], [1.45, .12], [1.8, 1]], CHASE = .7;
+const lit = (steps, t) => { let v = 0; for (const [at, to] of steps) if (t >= at) v += (to - v) * Math.min(1, (t - at) / .07); return v; };
+const signAt = t => { if (calm) return [1, 1, .5]; const k = Math.max(0, t - 2.2) / CHASE, n = Math.floor(k), e = Math.min(1, (k - n) * CHASE / .1), odd = n % 2; return [lit(NEON, t), lit(PANEL, t), n < 1 ? 0 : odd ? e : 1 - e]; };   // néons, panneau, quelles ampoules
+function titleCard(g, t) {
+  if (!sign.length) { g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, W, H); g.fillStyle = '#150904'; g.letterSpacing = '-10px'; g.font = font(800, 210); g.fillText('Diego Chauvet', 70, 400, 1460); g.letterSpacing = '0px'; g.font = font(500, 72); g.fillText('Graphisme, web, vidéo et 3D', 84, 560); return; }
+  const [n, p, b] = signAt(t), put = (i, a) => { if (a > 0) { g.globalAlpha = a; g.drawImage(sign[i], 0, 0, W, H); } };
+  put(0, 1); put(1, n); put(2, p); put(3, p * b); g.globalAlpha = 1;
 }
+const signMoves = t => { const k = signAt(t).map(v => v.toFixed(2)).join(); if (k === signKey) return false; signKey = k; return true; };   // rien à redessiner tant que la lumière ne change pas
 const fit = (iw, ih, cover, pad = 0) => { const k = Math[cover ? 'max' : 'min']((W - pad) / iw, (H - pad) / ih); return [iw * k, ih * k]; };
 // charge ce qu'il faut pour dessiner une vue : ses images, ou la première image de sa vidéo
-const prep = async f => { if (!f.title && !f.im) f.im = await Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)); return f; };
+const prep = async f => { if (f.title) await signLoad().catch(() => {}); else if (!f.im) f.im = await Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)); return f; };
 function board(f) {                                    // où se posent les images quand la caméra est au repos
   if (f.at) return f.at; const im = f.im, gap = 34, ar = im.map(i => i.naturalWidth / i.naturalHeight), sum = ar.reduce((a, b) => a + b);
   if (f.s.pages) { const { cols, cell: [cw, ch], pages } = f.s, rows = Math.ceil(pages.length / cols), g = 26, w = Math.min((W - g * (cols + 1)) / cols, (H - g * (rows + 1)) / rows * cw / ch), h = w * ch / cw, x0 = (W - cols * w - (cols - 1) * g) / 2, y0 = (H - rows * h - (rows - 1) * g) / 2;
@@ -283,18 +324,22 @@ function board(f) {                                    // où se posent les imag
   if (f.s.right) return f.at = [[W - H * ar[0], 0, H * ar[0], H]];
   const h = Math.min(H - 56, (W - 56 - gap * (im.length - 1)) / sum); let x = (W - h * sum - gap * (im.length - 1)) / 2; return f.at = ar.map(a => { const r = [x, (H - h) / 2, h * a, h]; x += h * a + gap; return r; });
 }
-const TITLE = 3.1, soft = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-const span = f => f.open && f.p.tt && !f.peek && !f.p.stay ? TITLE + .8 : 0;   // le temps que le titre s'efface
+// chaque projet s'ouvre de la même façon : son titre sur l'image encore sombre, puis la lumière monte
+const TITLE = 1.7, soft = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const span = f => f.intro ? TITLE + .8 : 0;
+function opening(g, p, a) {
+  g.globalAlpha = a; g.fillStyle = 'rgba(12,6,3,.84)'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffedd0'; let s = 200, l;
+  do { s -= 6; g.font = font(800, s); g.letterSpacing = `${-s * .045}px`; l = lines(g, p.t, W - 170); } while (s > 90 && (l.length > 2 || l.some(x => g.measureText(x).width > W - 170)));
+  l.forEach((x, i) => g.fillText(x, 80, H - 96 - (l.length - 1 - i) * s * .96)); g.letterSpacing = '0px'; g.globalAlpha = 1;
+}
 function draw(g, f, t) {
-  g.textBaseline = 'alphabetic'; g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H); if (f.title) return titleCard(g);
+  g.textBaseline = 'alphabetic'; g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H); if (f.title) return titleCard(g, t);
   if (f.u) return g.drawImage(f.im[0], 0, 0, W, H);
   if (f.s.v) {
     const on = video && video.readyState > 1 && video.dataset.n === f.s.v, m = on ? video : f.im[0], iw = m.videoWidth || m.naturalWidth, ih = m.videoHeight || m.naturalHeight, [w, h] = fit(iw, ih, Math.abs(iw / ih / (16 / 9) - 1) < .08);
     g.drawImage(m, f.s.right ? W - w : (W - w) / 2, (H - h) / 2, w, h);
   } else board(f).forEach((r, i) => g.drawImage(f.im[f.s.pages ? 0 : i], ...r));
-  const tt = f.open && !f.peek && f.p.tt, a = tt ? f.p.stay ? 1 : 1 - (calm ? +(t > TITLE) : soft((t - TITLE) / .7)) : 0; if (!a) return;
-  g.globalAlpha = a; if (f.p.dim) { g.fillStyle = `rgba(12,6,3,${f.p.dim})`; g.fillRect(0, 0, W, H); }
-  g.fillStyle = f.p.ink || '#ffedd0'; for (const [txt, x, y, s] of tt) { g.font = font(800, s); g.letterSpacing = `${-s * .048}px`; g.fillText(txt, x, y); } g.globalAlpha = 1;
+  const a = f.intro ? 1 - (calm ? +(t > TITLE) : soft((t - TITLE) / .7)) : 0; if (a > 0) opening(g, f.p, a);
 }
 const paint = async f => { try { await prep(f); draw(gA, f, 0); } catch { gA.fillStyle = '#000'; gA.fillRect(0, 0, W, H); } };
 function stopVideo() { if (video) { video.pause(); video.removeAttribute('src'); video.load(); video = null; } }
@@ -303,22 +348,28 @@ function startVideo(n) {
 }
 // la vue à l'écran continue de vivre : vidéo, titre qui s'efface
 let lastV = 0, live = null, born = 0, lastD = 0, drawn = 0;
-const settle = f => { live = f; born = performance.now(); lastV = drawn = -1; if (video && video.currentTime < 1.2) video.currentTime = 0; };
+const settle = f => { live = f; signKey = ''; born = performance.now(); lastV = drawn = -1; if (video && video.currentTime < 1.2) video.currentTime = 0; };
 function videoFrame(now) {
   if (!live || busy === 'advance' || up_ || !(live.im || live.title)) return; const t = (performance.now() - born) / 1000, fresh = video && live.s?.v && video.readyState > 1 && !video.seeking && video.currentTime !== lastV, end = span(live);
-  root.classList.toggle('titled', !!(live.open && live.p.tt && !live.peek && (live.p.stay || t < TITLE + .3)));
-  if (!fresh && !(drawn < end && now - lastD > 38)) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, live, t); up('TA', pageA);
+  if (!fresh && !(live.title ? sign.length && now - lastD > 30 && signMoves(t) : drawn < end && now - lastD > 38)) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, live, t); up('TA', pageA);
 }
 
 /* ------------------------------------------------ actions */
 const icon = (b, n) => $('use', b).setAttribute('href', '#i-' + n);
-const setUp = v => { up_ = v; if (v) root.classList.remove('has-zoom'); root.classList.toggle('up', v); ring.setAttribute('aria-label', v ? "Tirer l'écran" : "Ranger l'écran"); $('span', ring).textContent = v ? "Tire sur l'anneau" : "Ranger l'écran"; };
-function caption(f = FILM[cur]) {
-  const p = f.p, a = $('.links', $('.now')); root.classList.toggle('opening', !!f.open); root.classList.toggle('titled', !!(f.open && p.tt && !f.peek)); $('.now h2').textContent = p ? p.t : ''; $('.now .meta').textContent = p ? `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}${f.s && !f.peek && p.s.length > 1 ? ` (${p.s.indexOf(f.s) + 1}\u00a0sur\u00a0${p.s.length})` : ''}` : ''; if (told !== p) { told = p; if (more) { more = false; tween('more', 0, 420); } } describe(p);
+const setUp = v => { up_ = v; if (v) root.classList.remove('has-zoom', 'has-vues'); root.classList.toggle('up', v); ring.setAttribute('aria-label', v ? "Tirer l'écran" : "Ranger l'écran"); $('span', ring).textContent = v ? "Tire sur l'anneau" : "Ranger l'écran"; };
+const rank = f => f.p ? P.indexOf(f.p) : -1;
+function caption(f = FILM[cur]) {                       // en bas à gauche, le projet : la fiche ne bouge pas tant qu'on y reste
+  const p = f.p, a = $('.links', $('.now')); root.classList.toggle('accueil', !p); $('.now h2').textContent = p ? p.t : ''; $('.now .meta').textContent = p ? `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` : ''; if (told !== p) { told = p; if (more) { more = false; root.classList.remove('deplie'); tween('more', 0, 420); } } describe(p);
   a.textContent = ''; if (f.peek) return; (p?.l || []).forEach(([t, u]) => { const e = document.createElement('a'); e.textContent = t; e.href = u.startsWith('yt:') ? `https://youtu.be/${u.slice(3)}` : u; e.target = '_blank'; e.rel = 'noopener'; if (u.startsWith('yt:')) e.onclick = ev => { ev.preventDefault(); openYT(u.slice(3)); }; a.append(e); });
   root.classList.toggle('has-zoom', !!f.s);
-  $('[data-act=prev]').style.visibility = cur ? 'visible' : 'hidden'; const nx = $('[data-act=next]'), fin = cur === FILM.length - 1; nx.title = fin ? 'Revenir au début' : 'Suivant'; nx.setAttribute('aria-label', nx.title); icon(nx, fin ? 'debut' : 'next');
-  const n = FILM[cur + 1]; if (n) prep(n).catch(() => {});
+  // sous l'écran, ses images : un trait par image, et le nom de celle qu'on voit
+  const n = p ? p.s.length : 0, i = p ? p.s.indexOf(f.s) : 0, traits = $('.traits'), [av, ap] = $$('.vues .cmd'), had = document.activeElement; root.classList.toggle('has-vues', n > 1);
+  if (n > 1 && traits.dataset.p !== p.id) { traits.dataset.p = p.id; traits.replaceChildren(...p.n.map((t, j) => { const b = document.createElement('button'); b.type = 'button'; b.title = t; b.setAttribute('aria-label', `${t}, image ${j + 1} sur ${n}`); b.onclick = () => go(p.at + j); return b; })); }
+  if (n > 1) { [...traits.children].forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); $('.vues p').textContent = p.n[i]; av.style.visibility = i ? '' : 'hidden'; ap.style.visibility = i < n - 1 ? '' : 'hidden'; if (had === av && !i) ap.focus(); if (had === ap && i === n - 1) av.focus(); }
+  // en bas à droite, les projets
+  const k = rank(f), nx = P[k + 1], go1 = $('[data-act=suivant]'), go0 = $('[data-act=avant]'); $('small', go1).textContent = k < 0 ? 'Premier projet' : nx ? 'Projet suivant' : 'Retour au début'; $('b', go1).textContent = nx ? nx.t : 'Accueil'; icon(go1, nx ? 'bas' : 'debut');
+  go0.style.visibility = k < 0 ? 'hidden' : ''; go0.title = k > 0 ? `Projet précédent\u00a0: ${P[k - 1].t}` : "Revenir à l'accueil"; go0.setAttribute('aria-label', go0.title);
+  for (const x of [FILM[cur + 1], nx && FILM[nx.at]]) if (x) prep(x).catch(() => {});
 }
 async function lampOn() {
   mode = 'show'; tween('lamps', .36, 1300); await wait(420); tween('reelV', 1, 900, E.in);
@@ -330,16 +381,19 @@ async function drop(ms = 1250) {                       // l'écran se déroule, 
   if (busy) return; busy = 'drop'; setUp(false);
   const D = (S.zb - ZB1) / (ZB0 - ZB1); if (!calm && D > .97) salon?.move('descend', 280 + ms * D, .7); await tween('zb', ZB1, 280 + ms * D, t => t ** 1.9 * (1 + .9 * (1 - t)));
   if (!calm) { await tween('zb', ZB1 + .035, 110, E.out); await tween('zb', ZB1, 130, E.in); await tween('zb', ZB1 + .009, 80, E.out); await tween('zb', ZB1, 90, E.in); }
-  await paint(FILM[cur]); up('TA', pageA); caption(); await wait(120); if (FILM[cur].s?.v) video = startVideo(FILM[cur].s.v); live = FILM[cur]; born = 1e15; await lampOn(); settle(live); busy = false; flush();
+  enter(FILM[cur]); await paint(FILM[cur]); up('TA', pageA); caption(); await wait(120); if (FILM[cur].s?.v) video = startVideo(FILM[cur].s.v); live = FILM[cur]; born = 1e15; await lampOn(); settle(live); busy = false; flush();
 }
 async function rollUp(fast) {
   if (busy) return; busy = 'roll'; live = null; tween('near', 0, 500); root.classList.remove('close-up'); stopVideo(); await lampOff(); mode = 'up'; setUp(true);
   if (!calm && S.zb < ZB1 + .02) salon?.move('remonte', 1250, .6); await tween('zb', ZB0, 1250, t => t * t * (2.2 - 1.2 * t)); if (!calm) { await tween('zb', ZB0 - .03, 90, E.out); await tween('zb', ZB0, 140, E.io); } busy = false; flush();
 }
 const flush = () => { if (queued != null) { const q = queued; queued = null; go(q); } else if (want && want !== shown) peek(want); };
-async function feed(f, dir, ms) {                        // la pellicule avance d'une image, puis le point se refait
+// on entre dans un projet (titre, la pellicule monte) ou on y reste (l'image glisse sur le côté)
+let within = null; const enter = f => { const same = !!f.p && within === f.p; within = f.p; f.intro = !!f.open && !f.peek && !same; return same; };
+async function feed(f, dir, ms) {                        // la pellicule avance, puis le point se refait
+  const same = enter(f); if (!same && !f.peek) ms *= 1.5;
   busy = 'advance'; stopVideo(); let v = null; if (f.s?.v) v = startVideo(f.s.v);
-  await paint(f); up('TB', pageA); caption(f); if (dir < 0) { swapT(); S.shift = 1; }
+  await paint(f); up('TB', pageA); caption(f); S.lat = +same; if (dir < 0) { swapT(); S.shift = 1; }
   tween('reelV', 3.2, 120); await tween('shift', dir > 0 ? 1 : 0, ms, E.io); if (dir > 0) swapT(); S.shift = 0; S.focus = 2.6; tween('reelV', 1, 600);
   video = v; settle(f); busy = false; tween('focus', 0, 480, E.io); flush();
 }
@@ -367,16 +421,19 @@ const rolled = () => up_ || busy === 'roll';
 const invite = () => $('span', ring).animate(calm ? { color: ['#ffb45e', '#ffb45e'] } : { transform: ['translate(-50%,0)', 'translate(-50%,0) scale(1.22)', 'translate(-50%,0)'] }, { duration: calm ? 900 : 520, easing: 'ease-in-out' });
 ring.onpointerdown = e => { if (busy) return; ring.setPointerCapture(e.pointerId); drag = { y: e.clientY, zb: S.zb, moved: 0, up: up_ }; if (!up_) { stopVideo(); lampOff(); } };
 ring.onpointermove = e => {
-  if (!drag) return; const a = toPx([0, SY, ZB0])[1], b = toPx([0, SY, ZB1])[1]; drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.y)); anims.delete('zb');
+  if (!drag) return; const a = toPx([0, SY, ZB0])[1], b = toPx([0, SY, ZB1])[1]; drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.y)); if (drag.moved > 6) root.classList.add('pulling'); anims.delete('zb');
   const goal = Math.max(ZB1, Math.min(ZB0, drag.zb - (e.clientY - drag.y) / (b - a) * (ZB0 - ZB1))); S.zb += (goal - S.zb) * .6;
 };
 ring.onpointerup = ring.onpointercancel = () => {
-  if (!drag) return; const d = drag; drag = null; const done = (ZB0 - S.zb) / (ZB0 - ZB1);
+  if (!drag) return; const d = drag; drag = null; root.classList.remove('pulling'); const done = (ZB0 - S.zb) / (ZB0 - ZB1);
   if (d.moved < 6) return d.up ? pull() : rollUp();
   if (d.up && done > .22) pull(700); else if (!d.up && done > .8) drop(700); else rollUp();
 };
 ring.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up_ ? pull() : rollUp(); } };
 near.onclick = () => { if (sw.used) return; if (C === CAMS.port && FILM[cur].s) openBig(); else closeUp(!root.classList.contains('close-up')); };  // sur téléphone, s'approcher ne suffit pas : on ouvre le projet
+const leap = d => {                                      // d'un projet à l'autre
+  if (rolled()) return invite(); if (busy === 'drop') return; const k = rank(FILM[queued ?? cur]), n = Math.max(-1, Math.min(P.length - 1, k + d)); if (n !== k) go(n < 0 ? 0 : P[n].at);
+};
 const step = d => { if (rolled()) return invite(); if (busy !== 'drop') go(Math.max(0, (queued ?? cur) + d)); };  // l'accueil a le temps de s'afficher
 // trackpad : un glissement = une vue. L'élan que macOS envoie ensuite ne fait que ralentir ; s'il repart, c'est un nouveau geste
 const wh = { t: 0, acc: 0, v: 0, low: 0, top: 0, at: 0, dir: 0, lock: false };
@@ -390,16 +447,17 @@ addEventListener('wheel', e => {
     if (!again && !back && !notches) return; Object.assign(wh, { acc: 0, lock: false });
   }
   if (d * wh.acc < 0) wh.acc = 0; wh.acc += d;
-  if (Math.abs(wh.acc) > 28) { Object.assign(wh, { lock: true, at: now, low: wh.v, top: wh.v, dir: Math.sign(d) }); step(wh.dir); }
+  if (Math.abs(wh.acc) > 28) { Object.assign(wh, { lock: true, at: now, low: wh.v, top: wh.v, dir: Math.sign(d) }); (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? leap : step)(wh.dir); }
 }, { passive: false });
-addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) step(1); else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) step(-1); else if (e.key === 'Escape') closeUp(false); });
+addEventListener('keydown', e => { if (document.querySelector('dialog[open]')) return; if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (['ArrowDown', 'PageDown'].includes(e.key)) leap(1); else if (['ArrowUp', 'PageUp'].includes(e.key)) leap(-1); else if (e.key === 'Escape') closeUp(false); });
 const sw = { x: 0, y: 0, on: false, used: false };
-for (const el of [cv, near]) {
+for (const el of [cv, near, deck]) {
   el.addEventListener('pointerdown', e => { Object.assign(sw, { x: e.clientX, y: e.clientY, on: true, used: false }); });
-  el.addEventListener('pointerup', e => { if (!sw.on) return; sw.on = false; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 36) { sw.used = true; step(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 1 : -1) : (dy < 0 ? 1 : -1)); setTimeout(() => sw.used = false, 50); } });
+  el.addEventListener('pointerup', e => { if (!sw.on) return; sw.on = false; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 36) { sw.used = true; Math.abs(dx) > Math.abs(dy) ? step(dx < 0 ? 1 : -1) : leap(dy < 0 ? 1 : -1); setTimeout(() => sw.used = false, 50); } });
 }
-near.style.touchAction = 'none'; cv.addEventListener('click', () => { if (up_ && !sw.used) step(1); });
-$$('[data-act]').forEach(b => b.onclick = () => ({ next: () => step(1), prev: () => step(-1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { sound = !sound; if (video) video.muted = !sound; if (sound) wake(); $('span', b).textContent = sound ? 'Couper le son' : 'Activer le son'; b.setAttribute('aria-label', $('span', b).textContent); icon(b, sound ? 'son' : 'muet'); } })[b.dataset.act]());
+near.style.touchAction = deck.style.touchAction = 'none'; cv.addEventListener('click', () => { if (up_ && !sw.used) step(1); });
+$$('[data-act]').forEach(b => b.onclick = () => ({ disc: () => turn(), next: () => step(1), prev: () => step(-1), avant: () => leap(-1), suivant: () => rank(FILM[cur]) === P.length - 1 ? go(0) : leap(1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { setSound(!sound); if (!sound) stopDisc(); } })[b.dataset.act]());
+function setSound(v) { const b = $('[data-act=sound]'); sound = v; if (video) video.muted = !v; if (v) wake(); $('span', b).textContent = v ? 'Couper le son' : 'Activer le son'; b.setAttribute('aria-label', $('span', b).textContent); icon(b, v ? 'son' : 'muet'); }
 $$('[data-open]').forEach(b => b.onclick = () => { $('#' + b.dataset.open).showModal(); if (b.dataset.open === 'projets') listing(); });
 const list = $('#projets'), beside = matchMedia('(hover:hover) and (min-aspect-ratio:13/10)');
 function listing() {
@@ -447,6 +505,74 @@ function openYT(id) { const f = document.createElement('iframe'); f.src = `https
 ['Graphisme', 'Web', 'Vidéo', '3D'].forEach(d => { const h = document.createElement('h3'); h.textContent = d; $('.list').append(h); P.filter(p => p.d === d).forEach(p => { const b = document.createElement('button'); b.type = 'button'; const i = new Image(); i.loading = 'lazy'; i.alt = ''; i.src = `media/apercu/mini/${p.id}.jpg`; b.append(i, p.t); let t = 0;
   b.onclick = () => { list.close(); go(p.at); }; b.onfocus = b.onpointerenter = () => { clearTimeout(t); t = setTimeout(() => root.classList.contains('listing') && peek(p), 90); }; b.onpointerleave = () => clearTimeout(t); $('.list').append(b); }); });
 
+/* ------------------------------------------------ la platine : un clic pose le disque, le lecteur officiel de Spotify joue */
+// les disques de Diego, dans l'ordre ; le nombre à la fin = départ en secondes (Touch : 3 min 15)
+// Sur l'ordinateur de Diego, la platine joue ses MP3 (dossier musique/, jamais mis en ligne : titres protégés). Sur le site public, les mêmes titres passent par Spotify. En local, ?spotify montre la version publique.
+const chezMoi = /^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname) && !/[?&]spotify/.test(location.search);
+const FACE = [
+  ['1LNYLssSyUn3InTcvVp1dw', 'a-day-in-the-life', 'A Day In The Life', 'Wes Montgomery'],
+  ['7oaEjLP2dTJLJsITbAxTOz', 'touch', 'Touch', 'Daft Punk, Paul Williams', 195],
+  ['34Q67Qfdxp1KjcjyHMIssQ', 'my-reverie', 'My Reverie', 'Laurindo Almeida'],
+  ['1Aklk6ylmZCol7DoZEI2FY', 'filo', 'F.I.L.O.', 'Nujabes, Shing02'],
+  ['5HQEmiV2lKnSO6qa2fsR7x', 'im-not-in-love', "I'm Not In Love", '10cc'],
+  ['2bfGNzdiRa1jXZRdfssSzR', 'dirty-harry', 'Dirty Harry', 'Gorillaz, Bootie Brown'],
+  ['0pUVeEgZuNyFzIMKp67RbS', 'eyes-without-a-face', 'Eyes Without A Face', 'Billy Idol'],
+  ['7zwwvrJAWGjfc9wFD3bVzZ', 'cupid-de-locke', 'Cupid De Locke', 'Smashing Pumpkins'],
+].map(([id, file, title, by, from = 0]) => ({ uri: 'spotify:track:' + id, file, title, by, from })), HELD = .875;   // HELD : pointe levée au-dessus du sillon
+const armTo = (v, ms = 2300 * Math.abs(v - S.arm)) => { if (disque.goal === v) return; disque.goal = v; return tween('arm', v, Math.max(260, ms), E.lin); };
+let spotify = null;                                      // rien n'est demandé à Spotify avant le premier clic
+const api = () => spotify ??= new Promise((ok, no) => { window.onSpotifyIframeApiReady = ok; window.SpotifyIframeConfig = { locale: 'fr' }; const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = no; document.head.append(s); setTimeout(no, 12000); }).catch(e => { spotify = null; throw e; });
+// mêmes commandes que le lecteur Spotify, avec les fichiers MP3
+function mp3() {
+  const a = new Audio(), box = $('.lecteur'); let open = false, rest = 0; a.preload = 'auto'; a.volume = .7; box.classList.add('mp3');
+  box.innerHTML = '<i class="barres" aria-hidden="true"><i></i><i></i><i></i></i><p><b></b> <span></span></p><button type="button" aria-label="Passer au morceau suivant" title="Morceau suivant"><svg class="i" aria-hidden="true"><use href="#i-passer"/></svg><em>Passer</em></button>'; $('button', box).onclick = () => nextDisc();
+  const put = () => { const f = FACE[disque.i]; a.src = `musique/${f.file}.mp3`; a.currentTime = f.from; $('b', box).textContent = f.title; $('span', box).textContent = f.by; if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: f.title, artist: f.by }); box.classList.remove('calme'); clearTimeout(rest); rest = setTimeout(() => box.classList.add('calme'), 7000); };   // le titre s'annonce, puis s'efface à moitié
+  const say = () => { box.classList.toggle('joue', open && !a.paused); open && heard({ isPaused: a.paused, isBuffering: a.seeking, position: a.currentTime * 1000, duration: a.duration * 1000 }); }; for (const e of ['timeupdate', 'playing', 'pause']) a.addEventListener(e, say);
+  a.addEventListener('error', () => { if (disque.on) tell('Ce morceau ne se charge pas.'); });
+  try { navigator.mediaSession.setActionHandler('nexttrack', () => nextDisc()); } catch {}   // la touche « piste suivante » du clavier marche aussi
+  const play = () => { open = true; a.muted = false; a.play().catch(() => {}); };
+  put(); a.muted = true; a.play().then(() => { if (!open) { a.pause(); a.currentTime = FACE[disque.i].from; } }).catch(() => {});   // Safari n'autorise le son que si la lecture part du clic
+  return { audio: a, play, resume: play, pause: () => a.pause(), seek: t => { a.currentTime = t; }, loadUri: put };
+}
+const player = async () => { if (chezMoi) return disque.api ??= mp3(); const A = await api(); const essai = () => new Promise(ok => { const d = document.createElement('div'); $('.lecteur').replaceChildren(d); A.createController(d, { uri: FACE[disque.i].uri, width: '100%', height: 80, theme: 'dark' }, c => { c.addListener('ready', () => ok(c)); c.addListener('playback_update', e => c === disque.api && heard(e.data)); }); setTimeout(ok, 8000, null); });
+  if (disque.api) return disque.api; let c = await essai(); if (!c && disque.on) { tell('Le disque arrive…'); c = await essai(); } return disque.api ??= c; };   // Spotify est parfois lent : un deuxième essai avant d'abandonner
+const tell = t => { $('p', card).textContent = t; };
+// pause venue d'ailleurs (casque, touche du clavier, lecteur Spotify) : la platine propose de reprendre
+const halt = v => { if (disque.halt === v) return; disque.halt = v; root.classList.toggle('disc-halt', v); label(); };
+const turn = () => { if (!disque.on) return startDisc(); if (!disque.halt) return stopDisc(); halt(false); disque.api.resume(); };
+const label = () => { const t = disque.halt ? 'Reprendre le disque' : disque.on ? 'Arrêter le disque' : 'Mettre un disque'; $('span', deck).textContent = $('[data-act=disc] span').textContent = t; deck.setAttribute('aria-label', disque.on || chezMoi ? t : `${t}, avec le lecteur Spotify`); };
+const nextDisc = () => { if (!disque.on || disque.hush) return; clearTimeout(disque.end); disque.playing = false; halt(false); disque.i = (disque.i + 1) % FACE.length; disque.sought = false; disque.late = performance.now() + 6000; disque.api.loadUri(FACE[disque.i].uri); disque.api.play(); armTo(HELD); };   // fin du morceau : la pointe se lève, le suivant arrive
+function heard({ isPaused, isBuffering, position, duration }) {
+  if (!disque.on) return; const was = disque.playing;
+  const now = performance.now(); if (now < disque.late) { if (position >= duration - 3000) return; if (position > 0) disque.late = Math.min(disque.late, now + 600); }   // juste après un changement, le lecteur annonce encore la fin du morceau précédent
+  clearTimeout(disque.end);
+  const { from } = FACE[disque.i];
+  if (from && !disque.sought && !isPaused && !isBuffering && position > 0) { disque.sought = true; if (duration > (from + 5) * 1000 && position < from * 1000) return disque.api.seek(from); }   // sans compte Spotify, ce n'est qu'un extrait de 30 s : on le laisse tel quel
+  if (was && duration && position >= duration - 60) return nextDisc();
+  if (!isPaused && !isBuffering && position > 0) { if (duration - position < 2500) disque.end = setTimeout(nextDisc, duration - position + 1500); disque.playing = true; halt(false); disque.at = position; disque.len = duration; tell(''); clearTimeout(disque.t); if (!disque.hush) armTo(1); return; }
+  if (!isPaused) return;
+  if (!was) { clearTimeout(disque.h); if (position > 0) disque.h = setTimeout(() => { if (disque.on && !disque.playing && !disque.hush) { clearTimeout(disque.t); tell(''); halt(true); } }, 700); return; }   // coupé dès la première seconde
+  disque.playing = false;
+  if (disque.at > disque.len - 1200) return nextDisc();
+  armTo(HELD); if (!disque.hush) halt(true);
+}
+async function startDisc() {
+  disque.on = true; disque.hush = false; halt(false); label(); setSound(true); card.classList.remove('vide'); root.classList.add('disc-on'); tell(''); tween('card', 1, 500); layout(); tween('discV', 1, 1100, E.io);
+  try {
+    const [c] = await Promise.all([player(), armTo(HELD)]); if (!disque.on) return; if (!c) throw 0; duck(); if (disque.hush) return; disque.begun ? c.resume() : c.play(); disque.begun = true;
+    disque.t = setTimeout(() => { if (disque.on && !disque.playing && !disque.hush) tell('Appuie sur lecture pour lancer le disque.'); }, 3500);   // certains navigateurs exigent un clic dans le lecteur
+  } catch { if (disque.on) { card.classList.add('vide'); tell('Le lecteur Spotify ne répond pas.'); } }
+}
+function stopDisc() {
+  if (!disque.on) return; disque.on = disque.playing = false; halt(false); clearTimeout(disque.t); clearTimeout(disque.end); label(); disque.api?.pause(); root.classList.remove('disc-on'); tween('card', 0, 400); layout(); armTo(0); wait(1500).then(() => disque.on || tween('discV', 0, 1600, E.out));
+}
+// une vidéo qui parle passe avant la musique : le bras se lève, puis se repose
+function duck() {
+  if (!disque.on || !disque.api) return; const open = $('dialog[open]')?.id, v = open === 'grand' && $('video', bigIn), h = open === 'video' || (v ? !v.muted && !v.paused : !!(sound && video && FILM[cur].s?.a)); if (h === disque.hush) return; disque.hush = h;
+  if (h) { disque.api.pause(); clearTimeout(disque.t); tell(''); armTo(HELD); } else if (!disque.halt) { disque.begun ? disque.api.resume() : disque.api.play(); disque.begun = true; }
+}
+deck.onclick = () => { if (!sw.used) turn(); }; label();
+
 /* ------------------------------------------------ le son */
 let salon = null, quiet = 0;
 function wake() {                                       // créé au premier clic : le navigateur l'exige, et rien n'est calculé avant
@@ -454,7 +580,7 @@ function wake() {                                       // créé au premier cli
 }
 function hear(dt) {
   if (!salon) return; const open = $('dialog[open]')?.id, film = open === 'video' || (open === 'grand' && $('video', bigIn));
-  salon.update(S, dt, !sound || film ? 0 : open === 'grand' ? .25 : video && FILM[cur].s?.a ? .3 : 1);   // la pièce s'efface quand une vidéo parle
+  salon.update(S, dt, !sound || film ? 0 : open === 'grand' ? .25 : (video && FILM[cur].s?.a) || disque.playing ? .3 : 1);   // la pièce s'efface quand une vidéo parle
   if (!sound && !quiet && salon.ctx.state === 'running') quiet = setTimeout(() => { quiet = 0; if (!sound) salon.ctx.suspend(); }, 900);
 }
 document.addEventListener('visibilitychange', () => { if (salon && sound) document.hidden ? salon.ctx.suspend() : salon.ctx.resume(); });
@@ -462,9 +588,9 @@ document.addEventListener('visibilitychange', () => { if (salon && sound) docume
 /* ------------------------------------------------ boucle */
 let last = 0, slow = 0, frames = 0, before = 0, settled = false;
 function tick(now) {
-  requestAnimationFrame(tick); const raw = now - last; last = now; if (big.open) return hear(0); const dt = Math.min(raw, 60) / 1000;
+  requestAnimationFrame(tick); const raw = now - last; last = now; if (big.open) { duck(); return hear(0); } const dt = Math.min(raw, 60) / 1000;
   for (const [k, a] of anims) { const t = Math.min(1, (performance.now() - a.t0) / a.ms), p = S[k]; S[k] = a.from + (a.to - a.from) * a.ease(t); if (k === 'shift') S.speed = (S[k] - p) * 1.1; if (t >= 1) { anims.delete(k); S[k] = a.to; if (k === 'shift') S.speed = 0; a.ok(); } }
-  S.reel = (S.reel + S.reelV * dt * 14) % 10; frame(); place(); videoFrame(now); hear(raw / 1000);
+  S.reel = (S.reel + S.reelV * dt * 14) % 10; if (!calm) S.disc = (S.disc + S.discV * dt * 6.667) % 12; duck(); frame(); place(); videoFrame(now); hear(raw / 1000);
   // si la machine peine, on baisse la définition ; si ça n'accélère rien (écran bridé à 30 Hz, onglet en retrait), on la rétablit
   if (!settled && !document.hidden && raw < 200 && ++frames > 30) {
     slow += raw; if (frames === 120) {
@@ -474,10 +600,10 @@ function tick(now) {
     }
   }
   const t = now / 1000, fl = calm ? 1 : 1 - .018 * Math.sin(t * 113) - .012 * Math.sin(t * 37.7);
-  gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2fv(U.vc, view.c); gl.uniform2fv(U.vs, view.s); gl.uniform1f(U.zb, S.zb); gl.uniform1f(U.lamps, S.lamps); gl.uniform1f(U.on, S.on * fl); gl.uniform1f(U.time, t % 1000); gl.uniform1f(U.shift, S.shift); gl.uniform1f(U.speed, S.speed); gl.uniform1f(U.focus, S.focus); gl.uniform1f(U.reel, S.reel); gl.uniform1f(U.calm, calm ? 1 : 0);
+  gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2fv(U.vc, view.c); gl.uniform2fv(U.vs, view.s); gl.uniform1f(U.zb, S.zb); gl.uniform1f(U.lamps, S.lamps); gl.uniform1f(U.on, S.on * fl); gl.uniform1f(U.time, t % 1000); gl.uniform1f(U.shift, S.shift); gl.uniform1f(U.lat, S.lat); gl.uniform1f(U.speed, S.speed); gl.uniform1f(U.focus, S.focus); gl.uniform1f(U.reel, S.reel); gl.uniform1f(U.arm, S.arm); gl.uniform1f(U.disc, S.disc); gl.uniform1f(U.calm, calm ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 initGL(); setUp(true); addEventListener('resize', resize);
 await Promise.all([resize(), ...[400, 500, 700, 800].map(w => document.fonts.load(`${w} 40px "Schibsted Grotesk"`))]); layout();
 const at = P.find(p => '#' + p.id === location.hash); if (at && performance.getEntriesByType('navigation')[0]?.type !== 'reload') cur = first = at.at; if (at) history.replaceState(null, '', location.pathname + location.search);  // un lien direct vers un projet ne sert qu'une fois
-requestAnimationFrame(tick); root.classList.add('ready'); window.__s = { S, go, drop, rollUp, closeUp, CAMS, FILM, plates, get busy() { return busy; }, get cur() { return cur; }, set age(s) { born = performance.now() - s * 1000; lastV = drawn = -1; } };
+requestAnimationFrame(tick); root.classList.add('ready'); signLoad().catch(() => {}); window.__s = { S, disque, go, drop, rollUp, closeUp, CAMS, FILM, plates, get busy() { return busy; }, get cur() { return cur; }, set age(s) { born = performance.now() - s * 1000; lastV = drawn = -1; } };

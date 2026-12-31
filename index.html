@@ -14,11 +14,11 @@
 <link rel="canonical" href="https://diegododo.github.io/"><meta property="og:url" content="https://diegododo.github.io/"><meta property="og:image" content="https://diegododo.github.io/media/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="police/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=25">
-<script type="module" src="main.js?v=43"></script>
+<link rel="stylesheet" href="style.css?v=35">
+<script type="module" src="main.js?v=68"></script>
 </head>
 <body>
-<svg hidden aria-hidden="true"><symbol id="i-grand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-petit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-debut" viewBox="0 0 24 24"><path d="M4 5v14M20 12H8M14 6l-6 6 6 6"/></symbol><symbol id="i-muet" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-croix" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<svg hidden aria-hidden="true"><symbol id="i-grand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-petit" viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></symbol><symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol><symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></symbol><symbol id="i-passer" viewBox="0 0 24 24"><path d="M6 5.5v13l9.5-6.5zM18.5 5v14"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol><symbol id="i-debut" viewBox="0 0 24 24"><path d="M4 5v14M20 12H8M14 6l-6 6 6 6"/></symbol><symbol id="i-muet" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol><symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol><symbol id="i-disque" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/></symbol><symbol id="i-croix" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 <canvas class="room" aria-hidden="true"></canvas>
 <header class="top">
   <h1><button type="button" data-act="home">Diego Chauvet</button></h1>
@@ -26,10 +26,13 @@
 </header>
 <button type="button" class="ring" aria-label="Tirer l'écran"><span>Tire sur l'anneau</span></button>
 <button type="button" class="near" aria-label="S'approcher de l'écran"></button>
+<nav class="vues" aria-label="Images du projet"><div class="traits"></div><p aria-live="polite"></p><button type="button" class="cmd" data-act="prev" aria-label="Image précédente" title="Image précédente"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" class="cmd" data-act="next" aria-label="Image suivante" title="Image suivante"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button></nav>
+<button type="button" class="platine"><span></span></button>
 <footer class="bar">
   <div class="now" aria-live="polite"><h2></h2><p class="meta"></p><p class="desc"></p><p class="links"></p></div>
-  <div class="ctl"><button type="button" class="cmd" data-act="sound" aria-label="Activer le son"><svg class="i" aria-hidden="true"><use href="#i-muet"/></svg><span>Activer le son</span></button><button type="button" class="cmd zoom"><svg class="i" aria-hidden="true"><use href="#i-grand"/></svg><span>Voir en grand</span></button><div class="pas"><button type="button" class="cmd" data-act="prev" aria-label="Précédent" title="Précédent" style="visibility:hidden"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" class="cmd" data-act="next" aria-label="Suivant" title="Suivant"><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
+  <div class="ctl"><button type="button" class="cmd" data-act="disc"><svg class="i" aria-hidden="true"><use href="#i-disque"/></svg><span></span></button><button type="button" class="cmd" data-act="sound" aria-label="Activer le son"><svg class="i" aria-hidden="true"><use href="#i-muet"/></svg><span>Activer le son</span></button><button type="button" class="cmd zoom"><svg class="i" aria-hidden="true"><use href="#i-grand"/></svg><span>Voir en grand</span></button><button type="button" class="cmd suite" data-act="suivant"><span><small></small> <b></b></span><svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button><button type="button" class="cmd" data-act="avant" style="visibility:hidden"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></button></div>
 </footer>
+<aside class="disque" aria-label="Lecteur de musique"><p role="status"></p><div class="lecteur"></div></aside>
 
 <dialog id="projets" aria-labelledby="p-t"><button type="button" class="close cmd"><svg class="i" aria-hidden="true"><use href="#i-croix"/></svg><span>Fermer</span></button><h2 id="p-t">Projets</h2><div class="list"></div></dialog>
 <dialog id="apropos" aria-labelledby="a-t"><button type="button" class="close cmd"><svg class="i" aria-hidden="true"><use href="#i-croix"/></svg><span>Fermer</span></button><h2 id="a-t">À propos</h2>
@@ -47,8 +50,9 @@
   <h3>Hébergeur</h3>
   <p>GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Contact&nbsp;: <a href="https://support.github.com/contact" target="_blank" rel="noopener">support.github.com</a>.</p>
   <h3>Données personnelles</h3>
-  <p>Ce site ne dépose aucun cookie et ne mesure pas les visites. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>).</p>
+  <p>Ce site ne dépose lui-même aucun cookie et ne mesure pas les visites. GitHub enregistre l'adresse IP des visiteurs pour des raisons de sécurité (<a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">sa politique de confidentialité</a>).</p>
   <p>Les vidéos YouTube ne se chargent qu'au moment où on les lance. YouTube, qui appartient à Google, reçoit alors l'adresse IP du visiteur et peut utiliser ses propres traceurs.</p>
+  <p>La platine utilise le lecteur Spotify, qui ne se charge qu'au moment où on met un disque. Spotify reçoit alors l'adresse IP du visiteur et peut déposer ses propres cookies (<a href="https://www.spotify.com/fr/legal/privacy-policy/" target="_blank" rel="noopener">sa politique de confidentialité</a>).</p>
   <p>Une adresse mail reçue en message ne sert qu'à répondre.</p>
   <h3>Droits et crédits</h3>
   <p>Les projets présentés ne peuvent pas être réutilisés sans autorisation. Photos exposées dans «&nbsp;Portraits d'ici et d'ailleurs&nbsp;»&nbsp;: Isabelle Raby. Les marques, affiches de film et de musique visibles dans le salon appartiennent à leurs ayants droit.</p>

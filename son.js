@@ -27,17 +27,18 @@ export class Salon {
   // un geste complet : la prise est étirée pour que son choc tombe à la fin de l'animation
   move(k, ms, g) { if (this.play(k, g, this.mid, { rate: M[k].choc / (ms / 1000) })) this.solo = this.ctx.currentTime + ms / 1000 + 1; }
   // appelé à chaque image : le reste naît des mouvements
-  update({ zb, on, lamps, reelV, shift }, dt, level) {
-    const t = this.ctx.currentTime, to = (p, v, k = .04) => p.setTargetAtTime(v, t, k), q = this.p; to(this.out.gain, level, .12); this.p = { zb, on, lamps, reelV, shift }; if (!this.b) return;
+  update({ zb, on, lamps, reelV, shift, arm }, dt, level) {
+    const t = this.ctx.currentTime, to = (p, v, k = .04) => p.setTargetAtTime(v, t, k), q = this.p; to(this.out.gain, level, .12); this.p = { zb, on, lamps, reelV, shift, arm }; if (!this.b) return;
     if (reelV > .0005 && !this.run && (!q || reelV >= q.reelV)) { const late = !this.seen && reelV > .3; this.run = this.play('projecteur', late ? 0 : .55, this.right, { from: late ? 3 : 0 }); if (late) to(this.run.g.gain, .55, .25); }
     else if (this.run && q && reelV < q.reelV && reelV < .95) { const r = this.run; this.run = null; to(r.g.gain, 0, .05); r.s.stop(t + .5); this.play('arret', .6, this.right); }
     if (this.run) to(this.run.s.playbackRate, reelV > 1 ? 1 + (reelV - 1) * .05 : 1);
-    this.seen = true; to(this.vinyl.g.gain, .2 * (.35 + .65 * lamps) * (1 - .6 * Math.min(1, reelV)), .3);
+    this.seen = true; to(this.vinyl.g.gain, arm > .985 ? .16 : 0, .08);   // le craquement du disque, seulement quand la pointe est dans le sillon
     if (!q || dt <= 0) return; const a = Math.abs(zb - q.zb) / dt, e = .003, solo = t < this.solo;
     to(this.roll.g.gain, solo ? 0 : Math.min(1, a / .9) ** .8, .03); to(this.roll.s.playbackRate, .45 + Math.min(1.2, a) * .6, .05);
     if (!solo && zb <= this.zb1 + e && q.zb > this.zb1 + e) this.play('claque', Math.min(1, (a / .8) ** 1.3));
     if (!solo && zb >= this.zb0 - e && q.zb < this.zb0 - e) this.play('claque', Math.min(.6, .1 + a * .6), this.mid, { rate: 1.12 });
     if (lamps < .995 && q.lamps >= .995) this.play('eteint', 1, this.left); if (lamps > .4 && q.lamps <= .4) this.play('allume', 1, this.left);
+    if (arm > .985 && q.arm <= .985) this.play('pose', .5, this.left);
     if (shift !== 0 && q.shift === 0) this.play('avance', .5, this.right); if (shift === 0 && q.shift !== 0) this.play('pose', .6, this.right);
   }
 }
