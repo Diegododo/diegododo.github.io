@@ -52,6 +52,10 @@ const P = [
 ];
 P.forEach(p => { p.x = p.x.replace(/ :/g, '\u00a0:'); });
 const FILM = [{ title: 1 }]; P.forEach(p => { p.at = FILM.length; p.s.forEach((s, i) => FILM.push({ p, s, open: !i })); });
+// la séance finit devant le même cinéma, avec le contact
+const FIN = { t: 'On fait le prochain ensemble\u00a0?', d: 'Contact', x: 'Disponible en freelance\u00a0: une affiche, un site, un clip ou une captation.', l: [["M'écrire", 'mailto:diegochauvet09@gmail.com'], ['LinkedIn', 'https://linkedin.com/in/diego-chauvet']] };
+FILM.push({ title: 1, fin: 1 });
+const kind = p => p.m ? `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` : p.d;
 
 /* ------------------------------------------------ cotes communes avec blender/seance.py (mètres) */
 const SW = 2.08, SH = 1.17, SZ = 1.72, SY = -.075, EDGE = .04, ZB1 = SZ - SH / 2 - EDGE, ZB0 = 2.375;
@@ -254,8 +258,8 @@ function layout() {
   const port = C === CAMS.port; cadre = [[0, 1], [0, 1]]; { const { near: n, side } = S; S.near = S.side = 0; frame(); S.near = n; S.side = side; root.classList.toggle('deck-low', !port && (C.deck[2] + C.deck[3]) / 2 < view.c[1] - view.s[1] / 2 + .02); }   // fenêtre basse : la platine sort du cadre, un bouton la remplace
   const lying = !port && innerHeight < 480; root.classList.toggle('no-deck', lying); if (lying && disque.on) return stopDisc();   // téléphone couché : pas la place pour le lecteur
   const bar = $('.bar'), ctl = $('.ctl').getBoundingClientRect(), probe = $('.now').cloneNode(true); probe.classList.add('probe'); probe.removeAttribute('aria-live'); probe.setAttribute('aria-hidden', 'true'); bar.append(probe);
-  zoomW = zoom.offsetWidth; zoomY = ctl.bottom - zoom.offsetHeight; ctlX = ctl.left; pad = probe.offsetLeft;
-  const tall = open => Math.max(...P.map(p => { $('h2', probe).textContent = p.t; $('.meta', probe).textContent = `${p.d}, ${p.m}`; describe(p, open, $('.desc', probe)); $('.links', probe).replaceChildren(...(p.l || []).map(l => l[0]).map(t => { const e = document.createElement('a'); e.textContent = t; return e; })); return probe.offsetHeight; }));
+  zoomW = zoom.offsetWidth; zoomY = ctl.bottom - zoom.offsetHeight; ctlX = ctl.left; pad = probe.offsetLeft; { const c = $('.ctl'), b = $('[data-act=sound]'); root.style.setProperty('--vide', `${c.offsetLeft + c.offsetWidth - b.offsetLeft - b.offsetWidth}px`); }   // écran levé : pas de projet suivant, le son prend sa place
+  const tall = open => Math.max(...[...P, FIN].map(p => { $('h2', probe).textContent = p.t; $('.meta', probe).textContent = kind(p); describe(p, open, $('.desc', probe)); $('.links', probe).replaceChildren(...(p.l || []).map(l => l[0]).map(t => { const e = document.createElement('a'); e.textContent = t; return e; })); return probe.offsetHeight; }));
   const rest = open => { const { near: n, side } = S; S.near = S.side = 0; frame(); const a = toPx([-SW / 2, SY, SZ + SH / 2 + .13]), b = toPx([SW / 2, SY, SZ - SH / 2 - .03]); S.near = n; S.side = side; frame(); return { left: a[0], top: a[1], bottom: open ? b[1] : toPx([0, SY, port ? ZB1 - .165 : SZ - SH / 2 - .045])[1] + 44 }; };
   root.classList.remove('gutter', 'tight');
   if (port) {
@@ -301,21 +305,22 @@ const W = 1600, H = 900, mk = () => { const c = document.createElement('canvas')
 const pageA = mk(), gA = pageA.getContext('2d'); const font = (w, s) => `${w} ${s}px "Schibsted Grotesk"`;
 function lines(g, txt, max) { const out = []; let l = ''; for (const w of txt.split(' ')) { const t = l ? l + ' ' + w : w; if (g.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } out.push(l); return out; }
 // l'accueil : la devanture d'un cinéma hollywoodien, modélisée pour le site (outils/facade.py, puis outils/tirage.py). Quatre photos de la même façade : marquise éteinte, néons seuls, puis tout allumé avec une ampoule sur deux.
-const SIGN = ['eteinte', 'neons', 'a', 'b'], sign = []; let signKey = '';
-const signLoad = async () => { if (!sign.length) { const l = await Promise.all(SIGN.map(n => load(`media/accueil/cine_${n}.jpg`))); sign.splice(0, 9, ...l); } };
+const SIGN = ['eteinte', 'neons', 'a', 'b'], signs = { cine: [], fin: [] }, signOf = f => signs[f.fin ? 'fin' : 'cine']; let signKey = '';
+const signLoad = async (k = 'cine') => { const sign = signs[k]; if (!sign.length) { const l = await Promise.all(SIGN.map(n => load(`media/accueil/${k}_${n}.jpg`))); sign.splice(0, 9, ...l); } };
 // l'allumage : les néons accrochent au deuxième essai, puis le panneau ; jamais plus de trois éclats par seconde
 const NEON = [[.35, 1], [.45, .1], [.8, 1]], PANEL = [[1.35, 1], [1.45, .12], [1.8, 1]], CHASE = .7;
 const lit = (steps, t) => { let v = 0; for (const [at, to] of steps) if (t >= at) v += (to - v) * Math.min(1, (t - at) / .07); return v; };
 const signAt = t => { if (calm) return [1, 1, .5]; const k = Math.max(0, t - 2.2) / CHASE, n = Math.floor(k), e = Math.min(1, (k - n) * CHASE / .1), odd = n % 2; return [lit(NEON, t), lit(PANEL, t), n < 1 ? 0 : odd ? e : 1 - e]; };   // néons, panneau, quelles ampoules
-function titleCard(g, t) {
-  if (!sign.length) { g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, W, H); g.fillStyle = '#150904'; g.letterSpacing = '-10px'; g.font = font(800, 210); g.fillText('Diego Chauvet', 70, 400, 1460); g.letterSpacing = '0px'; g.font = font(500, 72); g.fillText('Graphisme, web, vidéo et 3D', 84, 560); return; }
+function titleCard(g, t, f) {
+  const sign = signOf(f), [t1, t2] = f.fin ? ['Fin de séance', 'Le prochain avec toi ?'] : ['Diego Chauvet', 'Graphisme, web, vidéo et 3D'];
+  if (!sign.length) { g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, W, H); g.fillStyle = '#150904'; g.letterSpacing = '-10px'; g.font = font(800, 210); g.fillText(t1, 70, 400, 1460); g.letterSpacing = '0px'; g.font = font(500, 72); g.fillText(t2, 84, 560); return; }
   const [n, p, b] = signAt(t), put = (i, a) => { if (a > 0) { g.globalAlpha = a; g.drawImage(sign[i], 0, 0, W, H); } };
   put(0, 1); put(1, n); put(2, p); put(3, p * b); g.globalAlpha = 1;
 }
 const signMoves = t => { const k = signAt(t).map(v => v.toFixed(2)).join(); if (k === signKey) return false; signKey = k; return true; };   // rien à redessiner tant que la lumière ne change pas
 const fit = (iw, ih, cover, pad = 0) => { const k = Math[cover ? 'max' : 'min']((W - pad) / iw, (H - pad) / ih); return [iw * k, ih * k]; };
 // charge ce qu'il faut pour dessiner une vue : ses images, ou la première image de sa vidéo
-const prep = async f => { if (f.title) await signLoad().catch(() => {}); else if (!f.im) f.im = await Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)); return f; };
+const prep = async f => { if (f.title) await signLoad(f.fin ? 'fin' : 'cine').catch(() => {}); else if (!f.im) f.im = await Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)); return f; };
 function board(f) {                                    // où se posent les images quand la caméra est au repos
   if (f.at) return f.at; const im = f.im, gap = 34, ar = im.map(i => i.naturalWidth / i.naturalHeight), sum = ar.reduce((a, b) => a + b);
   if (f.s.pages) { const { cols, cell: [cw, ch], pages } = f.s, rows = Math.ceil(pages.length / cols), g = 26, w = Math.min((W - g * (cols + 1)) / cols, (H - g * (rows + 1)) / rows * cw / ch), h = w * ch / cw, x0 = (W - cols * w - (cols - 1) * g) / 2, y0 = (H - rows * h - (rows - 1) * g) / 2;
@@ -333,7 +338,7 @@ function opening(g, p, a) {
   l.forEach((x, i) => g.fillText(x, 80, H - 96 - (l.length - 1 - i) * s * .96)); g.letterSpacing = '0px'; g.globalAlpha = 1;
 }
 function draw(g, f, t) {
-  g.textBaseline = 'alphabetic'; g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H); if (f.title) return titleCard(g, t);
+  g.textBaseline = 'alphabetic'; g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H); if (f.title) return titleCard(g, t, f);
   if (f.u) return g.drawImage(f.im[0], 0, 0, W, H);
   if (f.s.v) {
     const on = video && video.readyState > 1 && video.dataset.n === f.s.v, m = on ? video : f.im[0], iw = m.videoWidth || m.naturalWidth, ih = m.videoHeight || m.naturalHeight, [w, h] = fit(iw, ih, Math.abs(iw / ih / (16 / 9) - 1) < .08);
@@ -351,23 +356,23 @@ let lastV = 0, live = null, born = 0, lastD = 0, drawn = 0;
 const settle = f => { live = f; signKey = ''; born = performance.now(); lastV = drawn = -1; if (video && video.currentTime < 1.2) video.currentTime = 0; };
 function videoFrame(now) {
   if (!live || busy === 'advance' || up_ || !(live.im || live.title)) return; const t = (performance.now() - born) / 1000, fresh = video && live.s?.v && video.readyState > 1 && !video.seeking && video.currentTime !== lastV, end = span(live);
-  if (!fresh && !(live.title ? sign.length && now - lastD > 30 && signMoves(t) : drawn < end && now - lastD > 38)) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, live, t); up('TA', pageA);
+  if (!fresh && !(live.title ? signOf(live).length && now - lastD > 30 && signMoves(t) : drawn < end && now - lastD > 38)) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, live, t); up('TA', pageA);
 }
 
 /* ------------------------------------------------ actions */
 const icon = (b, n) => $('use', b).setAttribute('href', '#i-' + n);
 const setUp = v => { up_ = v; if (v) root.classList.remove('has-zoom', 'has-vues'); root.classList.toggle('up', v); ring.setAttribute('aria-label', v ? "Tirer l'écran" : "Ranger l'écran"); $('span', ring).textContent = v ? "Tire sur l'anneau" : "Ranger l'écran"; };
-const rank = f => f.p ? P.indexOf(f.p) : -1;
+const rank = f => f.p ? P.indexOf(f.p) : f.fin ? P.length : -1;
 function caption(f = FILM[cur]) {                       // en bas à gauche, le projet : la fiche ne bouge pas tant qu'on y reste
-  const p = f.p, a = $('.links', $('.now')); root.classList.toggle('accueil', !p); $('.now h2').textContent = p ? p.t : ''; $('.now .meta').textContent = p ? `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` : ''; if (told !== p) { told = p; if (more) { more = false; root.classList.remove('deplie'); tween('more', 0, 420); } } describe(p);
-  a.textContent = ''; if (f.peek) return; (p?.l || []).forEach(([t, u]) => { const e = document.createElement('a'); e.textContent = t; e.href = u.startsWith('yt:') ? `https://youtu.be/${u.slice(3)}` : u; e.target = '_blank'; e.rel = 'noopener'; if (u.startsWith('yt:')) e.onclick = ev => { ev.preventDefault(); openYT(u.slice(3)); }; a.append(e); });
+  const q = f.p, p = q || (f.fin ? FIN : null), a = $('.links', $('.now')); root.classList.toggle('accueil', !p); $('.now h2').textContent = p ? p.t : ''; $('.now .meta').textContent = p ? kind(p) : ''; if (told !== p) { told = p; if (more) { more = false; root.classList.remove('deplie'); tween('more', 0, 420); } } describe(p);
+  a.textContent = ''; if (f.peek) return; (p?.l || []).forEach(([t, u]) => { const e = document.createElement('a'); e.textContent = t; e.href = u.startsWith('yt:') ? `https://youtu.be/${u.slice(3)}` : u; if (!u.startsWith('mailto:')) { e.target = '_blank'; e.rel = 'noopener'; } if (u.startsWith('yt:')) e.onclick = ev => { ev.preventDefault(); openYT(u.slice(3)); }; a.append(e); });
   root.classList.toggle('has-zoom', !!f.s);
   // sous l'écran, ses images : un trait par image, et le nom de celle qu'on voit
-  const n = p ? p.s.length : 0, i = p ? p.s.indexOf(f.s) : 0, traits = $('.traits'), [av, ap] = $$('.vues .cmd'), had = document.activeElement; root.classList.toggle('has-vues', n > 1);
+  const n = q ? p.s.length : 0, i = q ? p.s.indexOf(f.s) : 0, traits = $('.traits'), [av, ap] = $$('.vues .cmd'), had = document.activeElement; root.classList.toggle('has-vues', n > 1);
   if (n > 1 && traits.dataset.p !== p.id) { traits.dataset.p = p.id; traits.replaceChildren(...p.n.map((t, j) => { const b = document.createElement('button'); b.type = 'button'; b.title = t; b.setAttribute('aria-label', `${t}, image ${j + 1} sur ${n}`); b.onclick = () => go(p.at + j); return b; })); }
   if (n > 1) { [...traits.children].forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); $('.vues p').textContent = p.n[i]; av.style.visibility = i ? '' : 'hidden'; ap.style.visibility = i < n - 1 ? '' : 'hidden'; if (had === av && !i) ap.focus(); if (had === ap && i === n - 1) av.focus(); }
   // en bas à droite, les projets
-  const k = rank(f), nx = P[k + 1], go1 = $('[data-act=suivant]'), go0 = $('[data-act=avant]'); $('small', go1).textContent = k < 0 ? 'Premier projet' : nx ? 'Projet suivant' : 'Retour au début'; $('b', go1).textContent = nx ? nx.t : 'Accueil'; icon(go1, nx ? 'bas' : 'debut');
+  const k = rank(f), nx = P[k + 1], go1 = $('[data-act=suivant]'), go0 = $('[data-act=avant]'); $('small', go1).textContent = k < 0 ? 'Premier projet' : nx ? 'Projet suivant' : f.fin ? 'Retour au début' : 'Fin de séance'; $('b', go1).textContent = nx ? nx.t : f.fin ? 'Accueil' : 'Me contacter'; icon(go1, f.fin ? 'debut' : 'bas');
   go0.style.visibility = k < 0 ? 'hidden' : ''; go0.title = k > 0 ? `Projet précédent\u00a0: ${P[k - 1].t}` : "Revenir à l'accueil"; go0.setAttribute('aria-label', go0.title);
   for (const x of [FILM[cur + 1], nx && FILM[nx.at]]) if (x) prep(x).catch(() => {});
 }
@@ -432,7 +437,7 @@ ring.onpointerup = ring.onpointercancel = () => {
 ring.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); up_ ? pull() : rollUp(); } };
 near.onclick = () => { if (sw.used) return; if (C === CAMS.port && FILM[cur].s) openBig(); else closeUp(!root.classList.contains('close-up')); };  // sur téléphone, s'approcher ne suffit pas : on ouvre le projet
 const leap = d => {                                      // d'un projet à l'autre
-  if (rolled()) return invite(); if (busy === 'drop') return; const k = rank(FILM[queued ?? cur]), n = Math.max(-1, Math.min(P.length - 1, k + d)); if (n !== k) go(n < 0 ? 0 : P[n].at);
+  if (rolled()) return invite(); if (busy === 'drop') return; const k = rank(FILM[queued ?? cur]), n = Math.max(-1, Math.min(P.length, k + d)); if (n !== k) go(n < 0 ? 0 : P[n]?.at ?? FILM.length - 1);
 };
 const step = d => { if (rolled()) return invite(); if (busy !== 'drop') go(Math.max(0, (queued ?? cur) + d)); };  // l'accueil a le temps de s'afficher
 // trackpad : un glissement = une vue. L'élan que macOS envoie ensuite ne fait que ralentir ; s'il repart, c'est un nouveau geste
@@ -456,7 +461,7 @@ for (const el of [cv, near, deck]) {
   el.addEventListener('pointerup', e => { if (!sw.on) return; sw.on = false; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 36) { sw.used = true; Math.abs(dx) > Math.abs(dy) ? step(dx < 0 ? 1 : -1) : leap(dy < 0 ? 1 : -1); setTimeout(() => sw.used = false, 50); } });
 }
 near.style.touchAction = deck.style.touchAction = 'none'; cv.addEventListener('click', () => { if (up_ && !sw.used) step(1); });
-$$('[data-act]').forEach(b => b.onclick = () => ({ disc: () => turn(), next: () => step(1), prev: () => step(-1), avant: () => leap(-1), suivant: () => rank(FILM[cur]) === P.length - 1 ? go(0) : leap(1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { setSound(!sound); if (!sound) stopDisc(); } })[b.dataset.act]());
+$$('[data-act]').forEach(b => b.onclick = () => ({ disc: () => turn(), next: () => step(1), prev: () => step(-1), avant: () => leap(-1), suivant: () => FILM[cur].fin ? go(0) : leap(1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { setSound(!sound); if (!sound) stopDisc(); } })[b.dataset.act]());
 function setSound(v) { const b = $('[data-act=sound]'); sound = v; if (video) video.muted = !v; if (v) wake(); $('span', b).textContent = v ? 'Couper le son' : 'Activer le son'; b.setAttribute('aria-label', $('span', b).textContent); icon(b, v ? 'son' : 'muet'); }
 $$('[data-open]').forEach(b => b.onclick = () => { $('#' + b.dataset.open).showModal(); if (b.dataset.open === 'projets') listing(); });
 const list = $('#projets'), beside = matchMedia('(hover:hover) and (min-aspect-ratio:13/10)');

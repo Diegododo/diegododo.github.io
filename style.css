@@ -57,7 +57,7 @@ h1{font-size:clamp(18px,1.5vw,23px);font-weight:800;letter-spacing:-.025em}
 .vide .lecteur{visibility:hidden}
 .lecteur iframe{display:block;border:0;width:100%;height:80px}
 .disque p{position:absolute;left:0;bottom:calc(100% + 6px);white-space:nowrap;font-size:15px;font-weight:500;text-shadow:0 0 14px #000,0 0 4px #000}
-.up .near,.up .now,.up [data-act=prev],.up [data-act=next]{visibility:hidden!important}
+.up .near,.up .now,.up .suite,.up [data-act=avant]{visibility:hidden!important}
 .bar{position:fixed;inset:auto 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:70px clamp(16px,2.2vw,34px) max(20px,env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,rgba(6,3,1,.8));transition:opacity .5s}
 .bar button,.bar a{pointer-events:auto}
 .now h2{font-size:clamp(22px,2vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.035em}
@@ -74,6 +74,7 @@ h1{font-size:clamp(18px,1.5vw,23px);font-weight:800;letter-spacing:-.025em}
 @media (min-width:1200px){.suite{width:304px}.suite span{flex:1}}
 @media (max-width:1199px){.suite b{display:none}.suite small{font-size:inherit;font-weight:700;color:inherit}}
 @media (max-width:1400px){.disc-on .suite{width:auto}.disc-on .suite b{display:none}.disc-on .suite small{font-size:inherit;font-weight:700;color:inherit}}
+@media (min-aspect-ratio:11/10){.up :is([data-act=sound],[data-act=disc]){transform:translateX(var(--vide))}}
 [data-act=avant]{justify-content:center;margin:0 -11px 0 -18px}
 @media (hover:hover){.suite:hover .i{transform:translateY(3px)}[data-act=avant]:hover .i{transform:translateY(-3px)}}
 .vues{position:fixed;z-index:1;left:0;top:0;display:flex;align-items:center;height:44px;font-size:16px;font-weight:500;text-shadow:0 0 14px #000,0 0 4px #000;pointer-events:none;visibility:hidden;transition:opacity .4s}
@@ -170,7 +171,7 @@ dialog p{max-width:52ch;margin-bottom:18px}
   [data-act=avant]{display:none}
   .vues{font-size:15px}
   .traits button{width:15px}.traits button::before{inset:20px 2px}.traits button[aria-current]{width:26px}
-  .accueil .zoom{display:none}
+  :root:not(.has-zoom) .zoom{display:none}
   .vues .cmd{min-width:40px}.vues .cmd:last-child{margin-right:-9px}
   .has-zoom [data-act=sound] span{display:none}
 }
