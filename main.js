@@ -8,47 +8,47 @@ const img = n => `media/img/${n}.jpg`, vid = n => `media/video/${n}.mp4`;
 /* ------------------------------------------------ les projets */
 // une vue : une vidéo { v }, ou des images côte à côte, toujours entières. setup() ajoute un réglage : bg, right (image calée à droite sur un aplat), pages (captures découpées et rangées en grille)
 const setup = (names, o) => Object.assign(names, o);
-// tt : le titre posé dans l'image à l'ouverture, [texte, x, y, taille] ; absent quand l'œuvre porte déjà son nom
+// l'ordre est celui de la séance : les projets les plus forts d'abord, en variant les métiers ; dans chaque projet, la meilleure image ouvre
 const P = [
   { id: 'expo', t: "Portraits d'ici et d'ailleurs", d: 'Graphisme', m: 'Exposition, 2026', x: "Une exposition multimédia à EVE, la scène universitaire du Mans, du 29 juin au 3 juillet 2026 : les affiches, le livret, le plan de la salle et l'accrochage. Photos exposées : Isabelle\u00a0Raby.",
     n: ["Les affiches", "L'accrochage", "Le plan de la salle", "Le mur de photos", "Les portraits", "Le livret"],
     s: [['expo_affiches'], ['expo_photo'], setup(['expo_salle'], { bg: '#333232' }), ['expo_mur'], ['expo_visages'], ['expo_livret']] },
-  { id: 'equinoxe', t: 'Equinoxe', d: 'Graphisme', m: 'Exposition, 2025', x: "«\u00a0Voyage vers l'inconscient\u00a0»\u00a0: une exposition sur le sommeil à l'IUT de Laval, le 25 mai 2025. Le logo en trou de serrure, deux affiches, un livret de douze doubles pages et ses trois couvertures. Projet de groupe, dont j'ai fait tout le graphisme.",
-    n: ["Les affiches", "Le logo", "Les couvertures", "Le livret"],
-    s: [['equinoxe_affiches'], ['equinoxe_logo', 'equinoxe_serrure'], ['equinoxe_couvertures'], ['equinoxe_livret']] },
   { id: 'peach-fuzz', t: 'Peach Fuzz', d: '3D', m: 'Motion, 2023', x: "Une canette de soda modélisée et animée en 3D : un travail sur la lumière, les reflets et la simulation de fluides.",
     n: ["L'animation", "La scène dans Blender"],
     s: [{ v: 'peachfuzz_video' }, ['peachfuzz_img_2']] },
-  { id: 'maison-des-langues', t: 'Maison des langues', d: 'Graphisme', m: 'Réseaux sociaux, 2026', x: "La refonte des réseaux sociaux de la Maison des langues de l'université du Mans : une même famille de posts pour les cours, les horaires et les événements, et des modèles prêts à remplir.",
-    n: ["Sur téléphone", "Les posts", "Les modèles à remplir"],
-    s: [['mdl_telephones'], ['mdl_russe', 'mdl_francophonie', 'mdl_inscriptions'], ['mdl_horaires', 'mdl_programme', 'mdl_retour']] },
-  { id: 'leb', t: 'Web doc LEB', d: 'Web', m: 'Webdocumentaire, 2024', x: "Un webdocumentaire interactif tourné dans l'atelier d'un artiste : une interface qui se parcourt comme un récit, avec mes propres images.",
-    n: ["Dans l'atelier", "La vidéo"],
-    s: [{ v: 'leb_video_1' }, { v: 'leb_video_2', a: 1 }] },
+  { id: 'equinoxe', t: 'Equinoxe', d: 'Graphisme', m: 'Exposition, 2025', x: "«\u00a0Voyage vers l'inconscient\u00a0»\u00a0: une exposition sur le sommeil à l'IUT de Laval, le 25 mai 2025. Le logo en trou de serrure, deux affiches, un livret de douze doubles pages et ses trois couvertures. Projet de groupe, dont j'ai fait tout le graphisme.",
+    n: ["Les affiches", "Le logo", "Les couvertures", "Le livret"],
+    s: [['equinoxe_affiches'], ['equinoxe_logo', 'equinoxe_serrure'], ['equinoxe_couvertures'], ['equinoxe_livret']] },
   { id: 'frank-ocean', t: 'Frank Ocean', d: 'Web', m: 'Webdesign, 2025', x: "Un webdesign complet autour de Frank Ocean : retranscrire l'esthétique de l'artiste dans une interface immersive, du premier écran aux transitions.",
     n: ["Le site en mouvement", "Les écrans"],
     s: [{ v: 'frank_video' }, setup(['frank_pages'], { bg: '#1e1e1e', cols: 3, cell: [332, 187], pages: [[68, 216], [498, 331], [498, 89], [867, 331], [867, 89], [1235, 89], [1235, 331], [1604, 331], [1604, 89]] })] },
+  { id: 'maison-des-langues', t: 'Maison des langues', d: 'Graphisme', m: 'Réseaux sociaux, 2026', x: "La refonte des réseaux sociaux de la Maison des langues de l'université du Mans : une même famille de posts pour les cours, les horaires et les événements, et des modèles prêts à remplir.",
+    n: ["Sur téléphone", "Les posts", "Les modèles à remplir"],
+    s: [['mdl_telephones'], ['mdl_russe', 'mdl_francophonie', 'mdl_inscriptions'], ['mdl_horaires', 'mdl_programme', 'mdl_retour']] },
+  { id: 'cinematheque', t: 'Live La Cinémathèque', d: 'Vidéo', m: 'Captation en direct, 2023', x: "La captation et la réalisation en direct de l'émission La Cinémathèque, depuis la régie multicaméra.",
+    n: ["Le best-of", "Le plateau", "La régie"],
+    s: [{ v: 'live_video', a: 1 }, ['live_img_1'], ['live_cover']], l: [["Voir l'émission entière", 'yt:vwkQ62LNXZo?start=28']] },
+  { id: 'leb', t: 'Web doc LEB', d: 'Web', m: 'Webdocumentaire, 2024', x: "Un webdocumentaire interactif tourné dans l'atelier d'un artiste : une interface qui se parcourt comme un récit, avec mes propres images.",
+    n: ["Dans l'atelier", "La vidéo"],
+    s: [{ v: 'leb_video_1' }, { v: 'leb_video_2', a: 1 }] },
+  { id: 'coconniere', t: "Triangle d'or de la Coconnière", d: 'Graphisme', m: 'Identité, 2024', x: "L'identité visuelle et les supports de communication d'un lieu de patrimoine à Laval, avec une direction artistique d'aujourd'hui.",
+    s: [['coconniere_cover']], l: [['Visiter le site', 'http://triangledor-coconniere-laval.fr/index.html'], ['Voir la vidéo', 'yt:QeHsNN7BtP4']] },
   { id: 'tyler', t: 'Tyler, The Creator', d: 'Graphisme', m: 'Affiches, 2023', x: "Une série de posters typographiques en hommage à l'univers de Tyler, The Creator : couleurs saturées, compositions déséquilibrées et texture papier.",
     n: ["Les affiches", "Quatre albums"],
     s: [['tyler_img_1', 'tyler_img_2'], ['tyler_img_3']] },
-  { id: 'ile', t: 'Île', d: '3D', m: 'Modélisation, 2023', x: "Une île en 3D, sa cabane, ses sapins et son lagon : un exercice sur la lumière et sur les échelles de taille.",
-    n: ["La scène dans Blender", "Du modèle au rendu"],
-    s: [{ v: 'ile_video' }, ['ile_img_3', 'ile_img_2']] },
-  { id: 'cinematheque', t: 'Live La Cinémathèque', d: 'Vidéo', m: 'Captation en direct, 2023', x: "La captation et la réalisation en direct de l'émission La Cinémathèque, depuis la régie multicaméra.",
-    n: ["Le plateau", "La régie"],
-    s: [['live_img_1'], ['live_cover']], l: [["Voir l'émission", 'yt:vwkQ62LNXZo?start=28']] },
-  { id: 'atelier-chiron', t: 'Atelier Chiron', d: 'Graphisme', m: 'Réseaux sociaux', x: "L'Instagram de l'Atelier Chiron, de bout en bout : une identité de publication cohérente, les vignettes, la rédaction des posts et la stratégie de contenu.",
-    n: ["Les publications", "Les 75 ans"],
-    s: [['atelier_img_1', 'atelier_img_2', 'atelier_img_3'], ['atelier_cover']] },
   { id: 'ux-ui', t: "Le métier d'UX/UI designer", d: 'Vidéo', m: 'Montage, 2024', x: "Le métier d'UX/UI designer, de la recherche utilisateur au prototypage, porté par un montage rythmé et des animations.",
     s: [{ v: 'videometier_video', a: 1, bg: '#e3b332' }] },
+  { id: 'affiches', t: 'Affiches statistiques', d: 'Graphisme', m: 'Data design', x: "La peine de mort aux États-Unis, les difficultés de lecture chez les jeunes Français : deux affiches pour rendre une donnée complexe lisible au premier coup d'œil.",
+    s: [['affiches_img_1', 'affiches_img_2']] },
+  { id: 'atelier-chiron', t: 'Atelier Chiron', d: 'Graphisme', m: 'Réseaux sociaux', x: "L'Instagram de l'Atelier Chiron, de bout en bout : une identité de publication cohérente, les vignettes, la rédaction des posts et la stratégie de contenu.",
+    n: ["Les 75 ans", "Les publications"],
+    s: [['atelier_cover'], ['atelier_img_1', 'atelier_img_2', 'atelier_img_3']] },
+  { id: 'ile', t: 'Île', d: '3D', m: 'Modélisation, 2023', x: "Une île en 3D, sa cabane, ses sapins et son lagon : un exercice sur la lumière et sur les échelles de taille.",
+    n: ["Du modèle au rendu", "La scène dans Blender"],
+    s: [['ile_img_3', 'ile_img_2'], { v: 'ile_video' }] },
   { id: 'nwa', t: 'N.W.A Legacy', d: 'Web', m: 'Webdocumentaire', x: "La maquette d'un webdocumentaire sur l'histoire de N.W.A : une ambiance brute, en noir et blanc, inspirée des rues de Compton.",
     n: ["Le site en mouvement", "Les écrans"],
     s: [{ v: 'nwa_video' }, setup(['nwa_pages'], { bg: '#e0e0e0', cols: 3, cell: [314, 177], pages: [[73, 304], [421, 304], [768, 304], [1115, 304], [1115, 62], [1115, 547]] })] },
-  { id: 'affiches', t: 'Affiches statistiques', d: 'Graphisme', m: 'Data design', x: "La peine de mort aux États-Unis, les difficultés de lecture chez les jeunes Français : deux affiches pour rendre une donnée complexe lisible au premier coup d'œil.",
-    s: [['affiches_img_1', 'affiches_img_2']] },
-  { id: 'coconniere', t: "Triangle d'or de la Coconnière", d: 'Graphisme', m: 'Identité, 2024', x: "L'identité visuelle et les supports de communication d'un lieu de patrimoine à Laval, avec une direction artistique d'aujourd'hui.",
-    s: [['coconniere_cover']], l: [['Visiter le site', 'http://triangledor-coconniere-laval.fr/index.html'], ['Voir la vidéo', 'yt:QeHsNN7BtP4']] },
 ];
 P.forEach(p => { p.x = p.x.replace(/ :/g, '\u00a0:'); });
 const FILM = [{ title: 1 }]; P.forEach(p => { p.at = FILM.length; p.s.forEach((s, i) => FILM.push({ p, s, open: !i })); });
@@ -77,7 +77,7 @@ if (!gl) { simple(); throw new Error('WebGL 2 indisponible : version simple affi
 function simple() {
   const el = (t, o = {}, ...k) => { const e = Object.assign(document.createElement(t), o); e.append(...k); return e; };
   root.classList.add('simple'); $$('.room,.ring,.near,.vues,.bar').forEach(e => e.hidden = true);
-  document.body.append(el('main', {}, el('p', { className: 'intro', textContent: 'Graphisme, web, vidéo et 3D' }), ...P.map(p => el('article', { id: p.id }, el('h2', { textContent: p.t }), el('p', { className: 'meta', textContent: `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` }), el('p', { textContent: p.x }),
+  document.body.append(el('main', {}, el('p', { className: 'intro', textContent: 'Graphisme, photo, vidéo, web et 3D' }), ...P.map(p => el('article', { id: p.id }, el('h2', { textContent: p.t }), el('p', { className: 'meta', textContent: `${p.d}, ${p.m.charAt(0).toLowerCase() + p.m.slice(1)}` }), el('p', { textContent: p.x }),
     el('p', { className: 'links' }, ...(p.l || []).map(([t, u]) => el('a', { textContent: t, href: u.startsWith('yt:') ? `https://youtu.be/${u.slice(3)}` : u, target: '_blank', rel: 'noopener' }))),
     ...p.s.flatMap(s => s.v ? [el('video', { src: vid(s.v), controls: true, preload: 'metadata', playsInline: true })] : s.map(n => el('img', { src: img(n), loading: 'lazy', alt: p.t })))))));
   ['Graphisme', 'Web', 'Vidéo', '3D'].forEach(d => $('.list').append(el('h3', { textContent: d }), ...P.filter(p => p.d === d).map(p => el('button', { type: 'button', textContent: p.t, onclick: () => { $('#projets').close(); $('#' + p.id).scrollIntoView(); } }))));
@@ -87,9 +87,9 @@ const VS = `#version 300 es
 void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(p,0,1);}`;
 const FS = `#version 300 es
 precision highp float;precision highp sampler2D;
-uniform sampler2D L0,L1,P1,MK,RL,RP,TA,TB,DL,DP,DH;
+uniform sampler2D L0,L1,P1,MK,RL,RP,TA,TB,DL,DP,DH,HT;
 uniform vec2 res,vc,vs,K;uniform vec3 cam,F,R,U,lens;uniform vec4 crop,deck;
-uniform float zb,lamps,on,time,roll,shift,speed,focus,reel,calm,arm,disc,lat;
+uniform float zb,lamps,on,time,roll,shift,speed,focus,reel,calm,arm,disc,lat,burn,old;uniform vec2 flip;
 out vec4 o;
 const float SW=${SW},SH=${SH},SZ=${SZ},SY=${SY},EDGE=${EDGE},ZB1=${ZB1},ZB0=${ZB0};
 vec3 lin(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
@@ -102,7 +102,20 @@ vec2 tp(vec2 q){return vec2(q.x,1.-q.y);}
 vec3 dirOf(vec2 q){vec2 n=(q-.5)*K;return F+R*n.x+U*n.y;}
 vec2 plate(vec3 p){vec3 d=p-cam;float z=dot(d,F);return vec2(dot(d,R),dot(d,U))/z/K+.5;}
 // la pellicule : image en cours, barre noire, image suivante
+// la pellicule brûle : tout vire à l'orange, une croûte noire bouillonne, puis le trou laisse passer la lampe, et l'image suivante derrière
+vec3 burnt(vec2 uv,float lod){
+ vec2 k=clamp(uv,0.,1.),m=mix(k,1.-k,flip);if(lod>6.)m=mix(vec2(.5),m,.22);vec4 f=textureLod(HT,m,0.);bool fine=lod<3.;float w=.004+.03*max(lod-1.5,0.),n=0.,l=0.;
+ if(fine){n=n3(vec3(m*vec2(70.,40.),3.))-.5;l=n3(vec3(m*vec2(190.,107.),7.))-.5;}
+ float h=burn*1.85-.36,c=h-f.r+n*.022+l*.012,o=h-.25-f.g+n*.012+l*.008;
+ vec2 g=clamp(k+(f.ba-.5)*.09*smoothstep(-.3,.05,c),0.,1.);vec3 a=textureLod(TA,vec2(g.x,1.-g.y),lod).rgb,b=textureLod(TB,vec2(k.x,1.-k.y),lod).rgb;
+ float am=clamp(smoothstep(0.,.3,burn)*.5+smoothstep(-.42,-.03,c)*.62,0.,1.),y=dot(a,vec3(.3,.59,.11));
+ a=mix(a,(y*.78+.24)*vec3(1.16,.56,.06),am);a*=1.-.55*smoothstep(-.075,-.01,c);a+=vec3(.95,.5,.08)*.34*exp(-pow((c+.06)/.03,2.));
+ float lump=smoothstep(.0,.5,n+l*.7+.12);vec3 coal=mix(vec3(.05,.021,.012),vec3(.36,.15,.045),lump*(.26+.74*smoothstep(.13,.0,c)));coal+=vec3(.8,.34,.06)*exp(-pow((c-.002)/.009,2.))*.38;
+ a=mix(a,coal,smoothstep(-w,w,c));
+ vec3 lamp=mix(vec3(1.,.97,.88),b,smoothstep(.0,.36,o));lamp=mix(vec3(.9,.5,.16),lamp,smoothstep(0.,.018+w,o));
+ return mix(a,lamp,smoothstep(-w,w,o));}
 vec3 film(vec2 uv,float lod){
+ if(burn>.0005)return burnt(uv,lod);
  float gap=.07,v=(lat>.5?1.-uv.x:uv.y)-shift*(1.+gap);bool nx=v<-gap*.5;if(nx)v+=1.+gap;
  float a=smoothstep(-.004,.004,v)*smoothstep(-.004,.004,1.-v);float k=1.-clamp(v,0.,1.);vec2 q=lat>.5?vec2(k,1.-uv.y):vec2(uv.x,k);
  return (nx?textureLod(TB,q,lod):textureLod(TA,q,lod)).rgb*a;}
@@ -148,7 +161,8 @@ void main(){
  if(on>.001){
   float ft=floor(time*18.);vec2 weave=calm>.5?vec2(0):(vec2(h(vec2(ft,1.)),h(vec2(ft,7.)))-.5)*vec2(.0007,.0012);
   vec2 uv=vec2(x/SW+.5,(z-SZ)/SH+.5),pw=fwidth(uv);
-  vec2 e=smoothstep(-pw,pw,uv)*smoothstep(-pw,pw,1.-uv);float inside=e.x*e.y*(1.-mk.r);
+  vec2 rq=abs(uv-.5)*vec2(SW,SH)-vec2(SW,SH)*.5+.045;float rp=pw.x*SW,rd=length(max(rq,0.))+min(max(rq.x,rq.y),0.)-.045;   // la fenêtre du projecteur : coins arrondis, bord un peu flou
+  float inside=(1.-smoothstep(-max(rp,.0035),rp,rd))*(1.-mk.r);
   vec2 far=max(-uv,uv-1.);float near=step(max(far.x*SW,far.y*SH),.02);
   // rebond : chaque coin de la pièce prend la couleur du côté de l'image le plus proche
   vec3 p=lin(max(texture(P1,tp(q)).rgb+reelD(RP,q)+deckD(DP,q),0.))/6.*4.;
@@ -164,6 +178,10 @@ void main(){
    im+=.055*lin(film(clamp(uv,.02,.98),ll+5.));                       // halo de l'objectif
    float weft=.985+.03*n3(vec3(uv*vec2(900.,500.),1.));              // trame de la toile
    float fall=1.-.34*dot(cc*vec2(1.05,.95),cc*vec2(1.05,.95))*2.;
+   // poussières et rayures, neuves à chaque image de la pellicule
+   if(calm<.5){for(int i=0;i<5;i++){float fi=float(i),r=h(vec2(ft+fi*13.,fi+2.));if(r>old*.55)continue;vec2 p0=vec2(h(vec2(ft,fi+31.)),h(vec2(ft,fi+47.))),dq=(uv-p0)*vec2(16.,9.);float an=h(vec2(ft,fi+9.))*6.3;dq=mat2(cos(an),-sin(an),sin(an),cos(an))*dq;
+     dq.y+=sin(dq.x*9.+an)*.05;float sz=.02+.05*h(vec2(ft,fi+71.)),dk=1.-smoothstep(sz*.6,sz,length(dq*vec2(i==0?.16:.8,1.)));im=mix(im,i==3?vec3(1.,.9,.7):im*.12,dk*.8);}
+    for(int i=0;i<2;i++){float fi=float(i),sg=floor(time*(1.3+fi)),sx=h(vec2(sg,fi+5.))+sin(time*2.+fi)*.0012,on1=step(h(vec2(sg,fi+19.)),old*.8);im*=1.-on1*.34*(1.-smoothstep(.0003,.0011,abs(uv.x-sx)))*(.5+.5*h(vec2(ft,fi+90.)));}}
    im=(im*.93+.004)*fall*weft*vec3(1.,.985,.955);
   }
   col=mix(col,col*.1,inside*on);col+=im*inside*on;
@@ -192,12 +210,26 @@ function initGL() {
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
   for (let i = 0, n = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(prog, i); U[a.name] = gl.getUniformLocation(prog, a.name); }
-  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP', 'TA', 'TB', 'DL', 'DP', 'DH'].forEach((n, i) => {
+  ['L0', 'L1', 'P1', 'MK', 'RL', 'RP', 'TA', 'TB', 'DL', 'DP', 'DH', 'HT'].forEach((n, i) => {
     const t = tex[n] = { t: gl.createTexture(), i, mip: n[0] === 'T' }; gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t.t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, t.mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.uniform1i(U[n], i);
   });
+}
+// la carte de la brûlure : où la croûte noire, puis le trou, arrivent en premier (r, g), et comment l'image gondole (b, a)
+function heat() {
+  const w = 480, h = 270, d = new Float32Array(w * h * 4), R = new Float32Array(4096).map((_, i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); });
+  const at = (x, y) => R[(x * 57 + y * 113 & 4095)], noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; };
+  const fbm = (x, y, o) => { let s = 0, a = .5; for (let i = 0; i < o; i++) { s += a * noise(x, y); x = x * 2.03 + 17; y = y * 2.03 + 9; a *= .5; } return s; };
+  const cell = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let m = 9; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const u = i + a + at(i + a + 200, j + b + 50) - x, v = j + b + at(i + a + 90, j + b + 300) - y; m = Math.min(m, u * u + v * v); } return Math.sqrt(m); };
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = i / w * 16 / 9, y = j / h, k = (j * w + i) * 4, n = fbm(x * 2.2 + 3, y * 2.2, 4) - .47, r1 = Math.hypot(x - .62, (y - .56) * 1.25), r2 = Math.hypot(x - 1.28, (y - .3) * 1.2) + .2, r = Math.min(r1, r2) - .05 * Math.exp(-Math.abs(r1 - r2) * 8);
+    d[k] = Math.max(0, r * .66 + n * .34 + cell(x * 15, y * 15) * .05 + cell(x * 34 + 7, y * 34) * .018 - .02);
+    d[k + 1] = Math.max(0, r * .68 + n * .16 + (fbm(x * 4 + 40, y * 4, 3) - .44) * .26 + Math.abs(noise(x * 6 + 80, y * 6) - .5) * .07);
+    d[k + 2] = fbm(x * 5 + 60, y * 5, 3) * 1.14; d[k + 3] = fbm(x * 5, y * 5 + 70, 3) * 1.14;
+  }
+  gl.activeTexture(gl.TEXTURE0 + tex.HT.i); gl.bindTexture(gl.TEXTURE_2D, tex.HT.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, d);
 }
 const up = (n, src) => { const t = tex[n]; gl.activeTexture(gl.TEXTURE0 + t.i); gl.bindTexture(gl.TEXTURE_2D, t.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); if (t.mip) gl.generateMipmap(gl.TEXTURE_2D); };
 const swapT = () => { [tex.TA, tex.TB] = [tex.TB, tex.TA]; gl.uniform1i(U.TA, tex.TA.i); gl.uniform1i(U.TB, tex.TB.i); };
@@ -206,8 +238,8 @@ const cache = new Map(), fetchImg = src => { const i = new Image(); i.src = src;
 const load = src => { if (!cache.has(src)) { const q = fetchImg(src).catch(() => new Promise(r => setTimeout(r, 400)).then(() => fetchImg(src))); q.catch(() => cache.delete(src)); cache.set(src, q); } return cache.get(src); };
 
 /* ------------------------------------------------ état */
-const S = { zb: ZB0, lamps: 1, on: 0, shift: 0, lat: 0, speed: 0, focus: 0, reel: 0, reelV: 0, near: 0, side: 0, more: 0, arm: 0, disc: 0, discV: 0, card: 0 };
-let C = CAMS.land, which = '', cur = 0, busy = false, queued = null, up_ = true, video = null, sound = false, mode = 'up';
+const S = { zb: ZB0, lamps: 1, on: 0, shift: 0, lat: 0, speed: 0, focus: 0, reel: 0, reelV: 0, near: 0, side: 0, more: 0, arm: 0, disc: 0, discV: 0, card: 0, burn: 0, old: .3 };
+let C = CAMS.land, which = '', cur = 0, busy = false, queued = null, up_ = true, video = null, sound = true, mode = 'up';
 const E = { out: t => 1 - (1 - t) ** 3, io: t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, lin: t => t, in: t => t * t };
 const anims = new Map();
 const tween = (k, to, ms, ease = E.io) => new Promise(ok => { anims.get(k)?.ok(); const from = S[k]; if (calm) ms = Math.min(ms, 150); anims.set(k, { from, to, ms, ease, t0: performance.now(), ok }); });
@@ -304,23 +336,38 @@ function unfold() {
 const W = 1600, H = 900, mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
 const pageA = mk(), gA = pageA.getContext('2d'); const font = (w, s) => `${w} ${s}px "Schibsted Grotesk"`;
 function lines(g, txt, max) { const out = []; let l = ''; for (const w of txt.split(' ')) { const t = l ? l + ' ' + w : w; if (g.measureText(t).width > max && l) { out.push(l); l = w; } else l = t; } out.push(l); return out; }
-// l'accueil : la devanture d'un cinéma hollywoodien, modélisée pour le site (outils/facade.py, puis outils/tirage.py). Quatre photos de la même façade : marquise éteinte, néons seuls, puis tout allumé avec une ampoule sur deux.
-const SIGN = ['eteinte', 'neons', 'a', 'b'], signs = { cine: [], fin: [] }, signOf = f => signs[f.fin ? 'fin' : 'cine']; let signKey = '';
-const signLoad = async (k = 'cine') => { const sign = signs[k]; if (!sign.length) { const l = await Promise.all(SIGN.map(n => load(`media/accueil/${k}_${n}.jpg`))); sign.splice(0, 9, ...l); } };
-// l'allumage : les néons accrochent au deuxième essai, puis le panneau ; jamais plus de trois éclats par seconde
-const NEON = [[.35, 1], [.45, .1], [.8, 1]], PANEL = [[1.35, 1], [1.45, .12], [1.8, 1]], CHASE = .7;
-const lit = (steps, t) => { let v = 0; for (const [at, to] of steps) if (t >= at) v += (to - v) * Math.min(1, (t - at) / .07); return v; };
-const signAt = t => { if (calm) return [1, 1, .5]; const k = Math.max(0, t - 2.2) / CHASE, n = Math.floor(k), e = Math.min(1, (k - n) * CHASE / .1), odd = n % 2; return [lit(NEON, t), lit(PANEL, t), n < 1 ? 0 : odd ? e : 1 - e]; };   // néons, panneau, quelles ampoules
-function titleCard(g, t, f) {
-  const sign = signOf(f), [t1, t2] = f.fin ? ['Fin de séance', 'Le prochain avec toi ?'] : ['Diego Chauvet', 'Graphisme, web, vidéo et 3D'];
-  if (!sign.length) { g.fillStyle = '#e9dcc4'; g.fillRect(0, 0, W, H); g.fillStyle = '#150904'; g.letterSpacing = '-10px'; g.font = font(800, 210); g.fillText(t1, 70, 400, 1460); g.letterSpacing = '0px'; g.font = font(500, 72); g.fillText(t2, 84, 560); return; }
-  const [n, p, b] = signAt(t), put = (i, a) => { if (a > 0) { g.globalAlpha = a; g.drawImage(sign[i], 0, 0, W, H); } };
-  put(0, 1); put(1, n); put(2, p); put(3, p * b); g.globalAlpha = 1;
+// l'ouverture : une amorce en noir et blanc compte 3, 2, 1, la pellicule brûle, et le titre en relief apparaît derrière : ciel de jour au début, coucher de soleil à la fin (outils/titres/relief)
+FILM[0].cards = [{ n: 3 }, { n: 2 }, { n: 1 }, { carton: 1, u: 'media/accueil/ciel.jpg' }]; FILM.at(-1).cards = [{ carton: 1, u: 'media/accueil/soir.jpg' }];
+const COUNT = .56, flip = [0, 0]; let act = 0;
+// un chiffre d'amorce : deux cercles, une croix, une aiguille qui balaie le cadran
+const CHIFFRE = { 1: g => { g.moveTo(-70, -150); g.lineTo(14, -212); g.lineTo(14, 212); }, 2: g => { g.arc(0, -98, 118, Math.PI * 1.02, Math.PI * .22); g.lineTo(-124, 192); g.lineTo(130, 192); }, 3: g => { g.arc(-4, -106, 106, Math.PI * 1.08, Math.PI * .5); g.moveTo(-34, 0); g.arc(-4, 106, 112, -Math.PI * .5, Math.PI * .94); } };
+function leader(g, f, t) {
+  const x = W / 2, y = H / 2, k = Math.min(1, Math.floor(Math.max(0, t) / COUNT * 12) / 12), a = k * Math.PI * 2 - Math.PI / 2, r = g.createRadialGradient(x, y, 120, x, y, 960);
+  r.addColorStop(0, '#f4f4f2'); r.addColorStop(.55, '#cfcfcd'); r.addColorStop(1, '#6f6f6e'); g.fillStyle = r; g.fillRect(0, 0, W, H);
+  g.save(); g.globalAlpha = .46; g.fillStyle = '#1a1a1a'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 1100, -Math.PI / 2, a); g.fill(); g.restore();
+  g.strokeStyle = '#111'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); g.lineWidth = 8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 1100, y + Math.sin(a) * 1100); g.stroke();
+  g.strokeStyle = '#fff'; g.lineWidth = 13; for (const q of [338, 392]) { g.beginPath(); g.arc(x, y, q, 0, 7); g.stroke(); }
+  g.save(); g.translate(x, y); g.strokeStyle = '#0b0b0b'; g.lineWidth = 66; g.lineJoin = 'miter'; g.beginPath(); CHIFFRE[f.n](g); g.stroke(); g.restore();
 }
-const signMoves = t => { const k = signAt(t).map(v => v.toFixed(2)).join(); if (k === signKey) return false; signKey = k; return true; };   // rien à redessiner tant que la lumière ne change pas
+const stage = f => { if (f.title) f.now = f.vu || calm ? f.cards.at(-1) : f.cards[0]; };
+const douse = () => { anims.delete('burn'); if (S.burn > .5) swapT(); S.burn = 0; };
+// la pellicule s'arrête devant la lampe, chauffe, brûle
+async function burn(ms) {
+  flip[0] = +(Math.random() > .5); flip[1] = +(Math.random() > .5); tween('reelV', 0, 160, E.out); tween('focus', 1.1, ms * .35).then(() => tween('focus', 0, ms * .4));
+  await tween('burn', 1, ms, t => .16 * Math.min(1, t / .3) + .84 * Math.max(0, (t - .22) / .78) ** 1.35); tween('reelV', 1, 500); douse();
+}
+const rush = () => { const a = anims.get('burn'); if (!a || a.fast) return; const n = performance.now(), t = Math.min(1, (n - a.t0) / a.ms); a.fast = 1; a.ms *= .35; a.t0 = n - t * a.ms; };   // on a déjà demandé la suite : la brûlure s'accélère
+async function seance(f) {
+  const me = ++act, L = f.cards, last = L.at(-1); tween('old', f.now === last ? .5 : 1, 200); if (f.now === last) { f.vu = 1; return; }
+  const ready = prep(last).then(() => 1, () => 0);
+  for (let i = 1; i < L.length; i++) {
+    await wait(COUNT * 1000); if (me !== act) return; if (L[i].n) { f.now = L[i]; born = performance.now(); drawn = -1; continue; }
+    await ready; if (me !== act) return; busy = 'brule'; draw(gA, last, 0); up('TB', pageA); tween('old', .5, 1400); await burn(1700); if (me !== act) return; f.now = last; f.vu = 1; drawn = 9; busy = false; flush();
+  }
+}
 const fit = (iw, ih, cover, pad = 0) => { const k = Math[cover ? 'max' : 'min']((W - pad) / iw, (H - pad) / ih); return [iw * k, ih * k]; };
 // charge ce qu'il faut pour dessiner une vue : ses images, ou la première image de sa vidéo
-const prep = async f => { if (f.title) await signLoad(f.fin ? 'fin' : 'cine').catch(() => {}); else if (!f.im) f.im = await Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)); return f; };
+const prep = async f => { if (f.title) await prep(f.cards.at(-1)).catch(() => {}); else if (!f.n && !f.im) [f.im] = await Promise.all([Promise.all((f.u ? [f.u] : f.s.v ? [`media/apercu/debut/${f.s.v}.jpg`] : f.s.map(img)).map(load)), f.open && !f.p.im && load(`media/titres/${f.p.id}.webp`).then(m => { f.p.im = m; }, () => {})]); return f; };
 function board(f) {                                    // où se posent les images quand la caméra est au repos
   if (f.at) return f.at; const im = f.im, gap = 34, ar = im.map(i => i.naturalWidth / i.naturalHeight), sum = ar.reduce((a, b) => a + b);
   if (f.s.pages) { const { cols, cell: [cw, ch], pages } = f.s, rows = Math.ceil(pages.length / cols), g = 26, w = Math.min((W - g * (cols + 1)) / cols, (H - g * (rows + 1)) / rows * cw / ch), h = w * ch / cw, x0 = (W - cols * w - (cols - 1) * g) / 2, y0 = (H - rows * h - (rows - 1) * g) / 2;
@@ -329,22 +376,25 @@ function board(f) {                                    // où se posent les imag
   if (f.s.right) return f.at = [[W - H * ar[0], 0, H * ar[0], H]];
   const h = Math.min(H - 56, (W - 56 - gap * (im.length - 1)) / sum); let x = (W - h * sum - gap * (im.length - 1)) / 2; return f.at = ar.map(a => { const r = [x, (H - h) / 2, h * a, h]; x += h * a + gap; return r; });
 }
-// chaque projet s'ouvre de la même façon : son titre sur l'image encore sombre, puis la lumière monte
-const TITLE = 1.7, soft = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
-const span = f => f.intro ? TITLE + .8 : 0;
+// chaque projet s'ouvre de la même façon : son titre en relief (outils/titres/relief/titres.py) sur l'image encore sombre, puis la lumière monte
+const TITLE = .65, FADE = .35, soft = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+const span = f => f.intro ? TITLE + FADE + .1 : 0;
 function opening(g, p, a) {
-  g.globalAlpha = a; g.fillStyle = 'rgba(12,6,3,.84)'; g.fillRect(0, 0, W, H); g.fillStyle = '#ffedd0'; let s = 200, l;
-  do { s -= 6; g.font = font(800, s); g.letterSpacing = `${-s * .045}px`; l = lines(g, p.t, W - 170); } while (s > 90 && (l.length > 2 || l.some(x => g.measureText(x).width > W - 170)));
-  l.forEach((x, i) => g.fillText(x, 80, H - 96 - (l.length - 1 - i) * s * .96)); g.letterSpacing = '0px'; g.globalAlpha = 1;
+  g.globalAlpha = a; g.fillStyle = 'rgba(12,6,3,.8)'; g.fillRect(0, 0, W, H); const m = p.im;
+  if (m) g.drawImage(m, (W - m.naturalWidth) / 2, (H - m.naturalHeight) / 2);
+  else { g.fillStyle = '#ffdc92'; let s = 200, l; do { s -= 6; g.font = font(800, s); l = lines(g, p.t, W - 170); } while (s > 90 && (l.length > 2 || l.some(x => g.measureText(x).width > W - 170))); l.forEach((x, i) => g.fillText(x, 80, H - 96 - (l.length - 1 - i) * s * .96)); }   // si le titre ne se charge pas
+  g.globalAlpha = 1;
 }
+const secours = g => { g.fillStyle = '#eee'; g.font = font(800, 200); g.letterSpacing = '-9px'; g.fillText('Diego Chauvet', 80, 500); g.letterSpacing = '0px'; };   // si le carton ne se charge pas
 function draw(g, f, t) {
-  g.textBaseline = 'alphabetic'; g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H); if (f.title) return titleCard(g, t, f);
+  g.textBaseline = 'alphabetic'; if (f.title) f = f.now; if (f.n) return leader(g, f, t); g.fillStyle = f.s?.bg || f.s?.right || '#000'; g.fillRect(0, 0, W, H);
+  if (f.carton && !f.im) return secours(g);
   if (f.u) return g.drawImage(f.im[0], 0, 0, W, H);
   if (f.s.v) {
     const on = video && video.readyState > 1 && video.dataset.n === f.s.v, m = on ? video : f.im[0], iw = m.videoWidth || m.naturalWidth, ih = m.videoHeight || m.naturalHeight, [w, h] = fit(iw, ih, Math.abs(iw / ih / (16 / 9) - 1) < .08);
     g.drawImage(m, f.s.right ? W - w : (W - w) / 2, (H - h) / 2, w, h);
   } else board(f).forEach((r, i) => g.drawImage(f.im[f.s.pages ? 0 : i], ...r));
-  const a = f.intro ? 1 - (calm ? +(t > TITLE) : soft((t - TITLE) / .7)) : 0; if (a > 0) opening(g, f.p, a);
+  const a = f.intro ? 1 - (calm ? +(t > TITLE) : soft((t - TITLE) / FADE)) : 0; if (a > 0) opening(g, f.p, a);
 }
 const paint = async f => { try { await prep(f); draw(gA, f, 0); } catch { gA.fillStyle = '#000'; gA.fillRect(0, 0, W, H); } };
 function stopVideo() { if (video) { video.pause(); video.removeAttribute('src'); video.load(); video = null; } }
@@ -353,10 +403,11 @@ function startVideo(n) {
 }
 // la vue à l'écran continue de vivre : vidéo, titre qui s'efface
 let lastV = 0, live = null, born = 0, lastD = 0, drawn = 0;
-const settle = f => { live = f; signKey = ''; born = performance.now(); lastV = drawn = -1; if (video && video.currentTime < 1.2) video.currentTime = 0; };
+const settle = f => { live = f; born = performance.now(); lastV = drawn = -1; if (video && video.currentTime < 1.2) video.currentTime = 0; if (f.title) seance(f); else tween('old', .22, 600); };
 function videoFrame(now) {
-  if (!live || busy === 'advance' || up_ || !(live.im || live.title)) return; const t = (performance.now() - born) / 1000, fresh = video && live.s?.v && video.readyState > 1 && !video.seeking && video.currentTime !== lastV, end = span(live);
-  if (!fresh && !(live.title ? signOf(live).length && now - lastD > 30 && signMoves(t) : drawn < end && now - lastD > 38)) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, live, t); up('TA', pageA);
+  const f = live?.title ? live.now : live; if (!f || busy === 'advance' || up_ || !(f.im || f.n) || S.burn > 0) return;
+  const t = (performance.now() - born) / 1000, fresh = video && f.s?.v && video.readyState > 1 && !video.seeking && video.currentTime !== lastV, end = f.n ? 9 : span(f);
+  if (!fresh && !(t >= 0 && drawn < end && now - lastD > (f.n ? 52 : 30))) return; drawn = t; if (fresh) lastV = video.currentTime; lastD = now; draw(gA, f, t); up('TA', pageA);
 }
 
 /* ------------------------------------------------ actions */
@@ -386,24 +437,25 @@ async function drop(ms = 1250) {                       // l'écran se déroule, 
   if (busy) return; busy = 'drop'; setUp(false);
   const D = (S.zb - ZB1) / (ZB0 - ZB1); if (!calm && D > .97) salon?.move('descend', 280 + ms * D, .7); await tween('zb', ZB1, 280 + ms * D, t => t ** 1.9 * (1 + .9 * (1 - t)));
   if (!calm) { await tween('zb', ZB1 + .035, 110, E.out); await tween('zb', ZB1, 130, E.in); await tween('zb', ZB1 + .009, 80, E.out); await tween('zb', ZB1, 90, E.in); }
-  enter(FILM[cur]); await paint(FILM[cur]); up('TA', pageA); caption(); await wait(120); if (FILM[cur].s?.v) video = startVideo(FILM[cur].s.v); live = FILM[cur]; born = 1e15; await lampOn(); settle(live); busy = false; flush();
+  douse(); enter(FILM[cur]); stage(FILM[cur]); await paint(FILM[cur]); up('TA', pageA); caption(); await wait(120); if (FILM[cur].s?.v) video = startVideo(FILM[cur].s.v); live = FILM[cur]; born = 1e15; await lampOn(); settle(live); busy = false; flush();
 }
 async function rollUp(fast) {
-  if (busy) return; busy = 'roll'; live = null; tween('near', 0, 500); root.classList.remove('close-up'); stopVideo(); await lampOff(); mode = 'up'; setUp(true);
+  if (busy && busy !== 'brule') return; busy = 'roll'; act++; if (live?.title) live.vu = 0; live = null; tween('near', 0, 500); root.classList.remove('close-up'); stopVideo(); await lampOff(); douse(); mode = 'up'; setUp(true);
   if (!calm && S.zb < ZB1 + .02) salon?.move('remonte', 1250, .6); await tween('zb', ZB0, 1250, t => t * t * (2.2 - 1.2 * t)); if (!calm) { await tween('zb', ZB0 - .03, 90, E.out); await tween('zb', ZB0, 140, E.io); } busy = false; flush();
 }
 const flush = () => { if (queued != null) { const q = queued; queued = null; go(q); } else if (want && want !== shown) peek(want); };
 // on entre dans un projet (titre, la pellicule monte) ou on y reste (l'image glisse sur le côté)
 let within = null; const enter = f => { const same = !!f.p && within === f.p; within = f.p; f.intro = !!f.open && !f.peek && !same; return same; };
 async function feed(f, dir, ms) {                        // la pellicule avance, puis le point se refait
-  const same = enter(f); if (!same && !f.peek) ms *= 1.5;
-  busy = 'advance'; stopVideo(); let v = null; if (f.s?.v) v = startVideo(f.s.v);
+  act++;
+  const same = enter(f); stage(f); if (!same && !f.peek) ms *= 1.5;
+  busy = 'advance'; if (live?.title) live.vu = 1; stopVideo(); let v = null; if (f.s?.v) v = startVideo(f.s.v);
   await paint(f); up('TB', pageA); caption(f); S.lat = +same; if (dir < 0) { swapT(); S.shift = 1; }
   tween('reelV', 3.2, 120); await tween('shift', dir > 0 ? 1 : 0, ms, E.io); if (dir > 0) swapT(); S.shift = 0; S.focus = 2.6; tween('reelV', 1, 600);
   video = v; settle(f); busy = false; tween('focus', 0, 480, E.io); flush();
 }
 function go(n) {
-  n = (n + FILM.length) % FILM.length; if (busy) { queued = n; return; }
+  n = (n + FILM.length) % FILM.length; if (busy) { queued = n; rush(); return; }
   if (up_) { cur = n; return drop(); }
   if (n === cur && !shown) return; const dir = shown || n > cur ? 1 : -1; shown = want = null; cur = n; return feed(FILM[n], dir, 400);
 }
@@ -424,7 +476,7 @@ let drag = null, first = 0;
 const pull = ms => { cur = first; first = 0; drop(ms); };   // tirer l'écran commence toujours par l'accueil
 const rolled = () => up_ || busy === 'roll';
 const invite = () => $('span', ring).animate(calm ? { color: ['#ffb45e', '#ffb45e'] } : { transform: ['translate(-50%,0)', 'translate(-50%,0) scale(1.22)', 'translate(-50%,0)'] }, { duration: calm ? 900 : 520, easing: 'ease-in-out' });
-ring.onpointerdown = e => { if (busy) return; ring.setPointerCapture(e.pointerId); drag = { y: e.clientY, zb: S.zb, moved: 0, up: up_ }; if (!up_) { stopVideo(); lampOff(); } };
+ring.onpointerdown = e => { if (busy && busy !== 'brule') return; busy = false; ring.setPointerCapture(e.pointerId); drag = { y: e.clientY, zb: S.zb, moved: 0, up: up_ }; if (!up_) { act++; stopVideo(); lampOff(); } };
 ring.onpointermove = e => {
   if (!drag) return; const a = toPx([0, SY, ZB0])[1], b = toPx([0, SY, ZB1])[1]; drag.moved = Math.max(drag.moved, Math.abs(e.clientY - drag.y)); if (drag.moved > 6) root.classList.add('pulling'); anims.delete('zb');
   const goal = Math.max(ZB1, Math.min(ZB0, drag.zb - (e.clientY - drag.y) / (b - a) * (ZB0 - ZB1))); S.zb += (goal - S.zb) * .6;
@@ -461,7 +513,12 @@ for (const el of [cv, near, deck]) {
   el.addEventListener('pointerup', e => { if (!sw.on) return; sw.on = false; const dx = e.clientX - sw.x, dy = e.clientY - sw.y; if (Math.max(Math.abs(dx), Math.abs(dy)) > 36) { sw.used = true; Math.abs(dx) > Math.abs(dy) ? step(dx < 0 ? 1 : -1) : leap(dy < 0 ? 1 : -1); setTimeout(() => sw.used = false, 50); } });
 }
 near.style.touchAction = deck.style.touchAction = 'none'; cv.addEventListener('click', () => { if (up_ && !sw.used) step(1); });
-$$('[data-act]').forEach(b => b.onclick = () => ({ disc: () => turn(), next: () => step(1), prev: () => step(-1), avant: () => leap(-1), suivant: () => FILM[cur].fin ? go(0) : leap(1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { setSound(!sound); if (!sound) stopDisc(); } })[b.dataset.act]());
+$$('[data-act]').forEach(b => b.onclick = () => ({ disc: () => turn(), next: () => step(1), prev: () => step(-1), avant: () => leap(-1), suivant: () => FILM[cur].fin ? go(0) : leap(1), home: () => { if (rolled()) return invite(); closeUp(false); go(0); }, sound: () => { setSound(!sound); keep(sound); if (!sound) stopDisc(); } })[b.dataset.act]());
+// le son est allumé d'office. Les navigateurs l'interdisent avant le premier geste : il part avec le premier clic, donc dès qu'on attrape l'anneau. Qui le coupe le retrouve coupé à sa prochaine visite
+const keep = v => { try { localStorage.setItem('son', v ? 'oui' : 'non'); } catch {} };
+try { if (localStorage.getItem('son') === 'non') sound = false; } catch {}
+const gestes = ['pointerdown', 'pointerup', 'keydown', 'click'], eveil = e => { if (e.type === 'keydown' && ['Escape', 'Tab', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; if (!sound) return; wake(); if (video?.muted) video.muted = false; if (salon?.ctx.state === 'running') gestes.forEach(g => removeEventListener(g, eveil, true)); };
+gestes.forEach(g => addEventListener(g, eveil, true)); fetch('media/son/salon.m4a').catch(() => {});   // les bruits du salon sont déjà là quand l'écran descend
 function setSound(v) { const b = $('[data-act=sound]'); sound = v; if (video) video.muted = !v; if (v) wake(); $('span', b).textContent = v ? 'Couper le son' : 'Activer le son'; b.setAttribute('aria-label', $('span', b).textContent); icon(b, v ? 'son' : 'muet'); }
 $$('[data-open]').forEach(b => b.onclick = () => { $('#' + b.dataset.open).showModal(); if (b.dataset.open === 'projets') listing(); });
 const list = $('#projets'), beside = matchMedia('(hover:hover) and (min-aspect-ratio:13/10)');
@@ -576,7 +633,7 @@ function duck() {
   if (!disque.on || !disque.api) return; const open = $('dialog[open]')?.id, v = open === 'grand' && $('video', bigIn), h = open === 'video' || (v ? !v.muted && !v.paused : !!(sound && video && FILM[cur].s?.a)); if (h === disque.hush) return; disque.hush = h;
   if (h) { disque.api.pause(); clearTimeout(disque.t); tell(''); armTo(HELD); } else if (!disque.halt) { disque.begun ? disque.api.resume() : disque.api.play(); disque.begun = true; }
 }
-deck.onclick = () => { if (!sw.used) turn(); }; label();
+deck.onclick = () => { if (!sw.used) turn(); }; label(); { const b = $('[data-act=sound]'), t = sound ? 'Couper le son' : 'Activer le son'; $('span', b).textContent = t; b.setAttribute('aria-label', t); icon(b, sound ? 'son' : 'muet'); }
 
 /* ------------------------------------------------ le son */
 let salon = null, quiet = 0;
@@ -605,10 +662,10 @@ function tick(now) {
     }
   }
   const t = now / 1000, fl = calm ? 1 : 1 - .018 * Math.sin(t * 113) - .012 * Math.sin(t * 37.7);
-  gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2fv(U.vc, view.c); gl.uniform2fv(U.vs, view.s); gl.uniform1f(U.zb, S.zb); gl.uniform1f(U.lamps, S.lamps); gl.uniform1f(U.on, S.on * fl); gl.uniform1f(U.time, t % 1000); gl.uniform1f(U.shift, S.shift); gl.uniform1f(U.lat, S.lat); gl.uniform1f(U.speed, S.speed); gl.uniform1f(U.focus, S.focus); gl.uniform1f(U.reel, S.reel); gl.uniform1f(U.arm, S.arm); gl.uniform1f(U.disc, S.disc); gl.uniform1f(U.calm, calm ? 1 : 0);
+  gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2fv(U.vc, view.c); gl.uniform2fv(U.vs, view.s); gl.uniform1f(U.zb, S.zb); gl.uniform1f(U.lamps, S.lamps); gl.uniform1f(U.on, S.on * fl); gl.uniform1f(U.time, t % 1000); gl.uniform1f(U.shift, S.shift); gl.uniform1f(U.lat, S.lat); gl.uniform1f(U.burn, S.burn); gl.uniform1f(U.old, S.old); gl.uniform2fv(U.flip, flip); gl.uniform1f(U.speed, S.speed); gl.uniform1f(U.focus, S.focus); gl.uniform1f(U.reel, S.reel); gl.uniform1f(U.arm, S.arm); gl.uniform1f(U.disc, S.disc); gl.uniform1f(U.calm, calm ? 1 : 0);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
-initGL(); setUp(true); addEventListener('resize', resize);
+initGL(); heat(); setUp(true); addEventListener('resize', resize);
 await Promise.all([resize(), ...[400, 500, 700, 800].map(w => document.fonts.load(`${w} 40px "Schibsted Grotesk"`))]); layout();
 const at = P.find(p => '#' + p.id === location.hash); if (at && performance.getEntriesByType('navigation')[0]?.type !== 'reload') cur = first = at.at; if (at) history.replaceState(null, '', location.pathname + location.search);  // un lien direct vers un projet ne sert qu'une fois
-requestAnimationFrame(tick); root.classList.add('ready'); signLoad().catch(() => {}); window.__s = { S, disque, go, drop, rollUp, closeUp, CAMS, FILM, plates, get busy() { return busy; }, get cur() { return cur; }, set age(s) { born = performance.now() - s * 1000; lastV = drawn = -1; } };
+requestAnimationFrame(tick); root.classList.add('ready'); prep(FILM[0]); window.__s = { S, disque, go, drop, rollUp, closeUp, CAMS, FILM, plates, get busy() { return busy; }, get cur() { return cur; }, set age(s) { born = performance.now() - s * 1000; lastV = drawn = -1; } };
