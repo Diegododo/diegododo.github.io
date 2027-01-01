@@ -259,7 +259,7 @@ function resize() {
   cv.width = Math.round(w * scale); cv.height = Math.round(h * scale); gl.viewport(0, 0, cv.width, cv.height);
   if (p !== which) { const ok = plates(p); layout(); return ok; } layout();
 }
-const above = () => 46 + ($('.disque p').textContent ? 28 : 0);   // de près, la rangée passe au-dessus du lecteur
+const above = () => (chezMoi ? 46 : 96) + ($('.disque p').textContent ? 28 : 0);   // de près, la rangée passe au-dessus du lecteur
 function frame() {
   const v = innerWidth / innerHeight, a = C.ar, wide = v > a, [lift, zoom] = [0, 1].map(i => cadre[0][i] + (cadre[1][i] - cadre[0][i]) * S.more);
   const s0 = (wide ? [1, a / v] : [v / a, 1]).map(x => x * zoom);
@@ -295,7 +295,7 @@ function layout() {
   const rest = open => { const { near: n, side } = S; S.near = S.side = 0; frame(); const a = toPx([-SW / 2, SY, SZ + SH / 2 + .13]), b = toPx([SW / 2, SY, SZ - SH / 2 - .03]); S.near = n; S.side = side; frame(); return { left: a[0], top: a[1], bottom: open ? b[1] : toPx([0, SY, port ? ZB1 - .165 : SZ - SH / 2 - .045])[1] + 44 }; };
   root.classList.remove('gutter', 'tight');
   if (port) {
-    const h0 = $('.top h1').getBoundingClientRect().bottom + 10, h = h0 + (!disque.on ? 0 : 36); card.style.cssText = `left:16px;right:16px;top:${h0 - 8}px`;
+    const h0 = $('.top h1').getBoundingClientRect().bottom + 10, h = h0 + (!disque.on ? 0 : chezMoi ? 36 : 92); card.style.cssText = chezMoi ? `left:16px;right:16px;top:${h0 - 8}px` : `left:16px;width:${Math.min(320, innerWidth - 32)}px;top:${h0}px`;
     const best = [false, true].map(open => {               // la caméra se rapproche un peu si la pièce ne peut plus monter ; on garde le cadrage qui laisse le plus de place
       const free = ctl.top - 10 - 14, need = tall(open); let top = 0, c = [0, 1];
       for (let z = 1; z > .85; z -= .02) { cadre = [[0, z], [0, z]]; const a = rest(open), l = Math.max(0, Math.min(a.bottom - free + need, a.top - h)); cadre = [[l, z], [l, z]]; const left = free - rest(open).bottom; if (left > top + 1) { top = left; c = [l, z]; } if (left >= need - 1) break; }
@@ -308,7 +308,7 @@ function layout() {
     if (o > 0) { root.classList.remove('gutter'); root.classList.add('tight'); }
   }
   if (!port) {                                            // le lecteur se range sous la platine, entre la fiche et les boutons
-    frame(); const l = Math.max(((C.deck[0] - view.c[0]) / view.s[0] + .5) * innerWidth, probe.getBoundingClientRect().right + 20), w = Math.min(430, ctl.left - 20 - l); card.style.cssText = `left:${Math.min(l, ctl.left - 20 - Math.max(w, 250))}px;width:${Math.max(w, 250)}px;bottom:${innerHeight - ctl.bottom}px`;
+    frame(); const l = Math.max(((C.deck[0] - view.c[0]) / view.s[0] + .5) * innerWidth, probe.getBoundingClientRect().right + 20), w = Math.min(chezMoi ? 430 : 300, ctl.left - 20 - l); card.style.cssText = `left:${Math.min(l, ctl.left - 20 - Math.max(w, 250))}px;width:${Math.max(w, 250)}px;bottom:${chezMoi ? innerHeight - ctl.bottom : 12}px`;
   }
   probe.remove(); frame(); place(); describe(told);
 }
@@ -567,25 +567,20 @@ function openYT(id) { const f = document.createElement('iframe'); f.src = `https
 ['Graphisme', 'Web', 'Vidéo', '3D'].forEach(d => { const h = document.createElement('h3'); h.textContent = d; $('.list').append(h); P.filter(p => p.d === d).forEach(p => { const b = document.createElement('button'); b.type = 'button'; const i = new Image(); i.loading = 'lazy'; i.alt = ''; i.src = `media/apercu/mini/${p.id}.jpg`; b.append(i, p.t); let t = 0;
   b.onclick = () => { list.close(); go(p.at); }; b.onfocus = b.onpointerenter = () => { clearTimeout(t); t = setTimeout(() => root.classList.contains('listing') && peek(p), 90); }; b.onpointerleave = () => clearTimeout(t); $('.list').append(b); }); });
 
-/* ------------------------------------------------ la platine : un clic pose le disque, le fichier se lit directement */
-// Sur l'ordinateur de Diego : ses MP3 (dossier musique/, titres protégés, jamais mis en ligne). Sur le site public : des morceaux sous licence CC BY 4.0 (dossier morceaux/, crédités dans les mentions légales). En local, ?public fait entendre la version publique.
+/* ------------------------------------------------ la platine : un clic pose le disque */
+// Sur l'ordinateur de Diego : ses MP3 (dossier musique/, titres protégés, jamais mis en ligne). Sur le site public : les mêmes titres par le lecteur officiel de Spotify, qui doit rester visible. En local, ?public montre la version publique.
 const chezMoi = /^(localhost|127\.|10\.|192\.168\.)/.test(location.hostname) && !/[?&]public/.test(location.search);
-// fichier, titre, artiste, départ en secondes (Touch : 3 min 15)
-const FACE = (chezMoi ? [
-  ['a-day-in-the-life', 'A Day In The Life', 'Wes Montgomery'],
-  ['touch', 'Touch', 'Daft Punk, Paul Williams', 195],
-  ['my-reverie', 'My Reverie', 'Laurindo Almeida'],
-  ['filo', 'F.I.L.O.', 'Nujabes, Shing02'],
-  ['im-not-in-love', "I'm Not In Love", '10cc'],
-  ['dirty-harry', 'Dirty Harry', 'Gorillaz, Bootie Brown'],
-  ['eyes-without-a-face', 'Eyes Without A Face', 'Billy Idol'],
-  ['cupid-de-locke', 'Cupid De Locke', 'Smashing Pumpkins'],
-] : [
-  ['night-jazz', 'Night Jazz', 'Ketsa'],
-  ['soul-syrup', 'Soul Syrup', 'Ketsa'],
-  ['jazz-for-the-soul', 'Jazz For The Soul', 'Ketsa'],
-  ['soul-epic', 'Soul Epic', 'Ketsa'],
-]).map(([file, title, by, from = 0]) => ({ src: chezMoi ? `musique/${file}.mp3` : `morceaux/${file}.m4a`, title, by, from })), HELD = .875;   // HELD : pointe levée au-dessus du sillon
+// Spotify, fichier, titre, artiste, départ en secondes (Touch : 3 min 15)
+const FACE = [
+  ['1LNYLssSyUn3InTcvVp1dw', 'a-day-in-the-life', 'A Day In The Life', 'Wes Montgomery'],
+  ['7oaEjLP2dTJLJsITbAxTOz', 'touch', 'Touch', 'Daft Punk, Paul Williams', 195],
+  ['34Q67Qfdxp1KjcjyHMIssQ', 'my-reverie', 'My Reverie', 'Laurindo Almeida'],
+  ['1Aklk6ylmZCol7DoZEI2FY', 'filo', 'F.I.L.O.', 'Nujabes, Shing02'],
+  ['5HQEmiV2lKnSO6qa2fsR7x', 'im-not-in-love', "I'm Not In Love", '10cc'],
+  ['2bfGNzdiRa1jXZRdfssSzR', 'dirty-harry', 'Dirty Harry', 'Gorillaz, Bootie Brown'],
+  ['0pUVeEgZuNyFzIMKp67RbS', 'eyes-without-a-face', 'Eyes Without A Face', 'Billy Idol'],
+  ['7zwwvrJAWGjfc9wFD3bVzZ', 'cupid-de-locke', 'Cupid De Locke', 'Smashing Pumpkins'],
+].map(([id, file, title, by, from = 0]) => ({ uri: 'spotify:track:' + id, src: `musique/${file}.mp3`, title, by, from })), HELD = .875;   // HELD : pointe levée au-dessus du sillon
 const armTo = (v, ms = 2300 * Math.abs(v - S.arm)) => { if (disque.goal === v) return; disque.goal = v; return tween('arm', v, Math.max(260, ms), E.lin); };
 // le lecteur : une ligne de texte avec le titre et « Passer »
 function lecteur() {
@@ -599,11 +594,21 @@ function lecteur() {
   put(); a.muted = true; a.play().then(() => { if (!open) { a.pause(); a.currentTime = FACE[disque.i].from; } }).catch(() => {});   // Safari n'autorise le son que si la lecture part du clic
   return { audio: a, play, resume: play, pause: () => a.pause(), seek: t => { a.currentTime = t; }, load: put };
 }
+// la carte Spotify, petit format, et notre bouton pour passer ; rien n'est demandé à Spotify avant le premier clic
+let spotify = null;
+const api = () => spotify ??= new Promise((ok, no) => { window.onSpotifyIframeApiReady = ok; window.SpotifyIframeConfig = { locale: 'fr' }; const s = document.createElement('script'); s.src = 'https://open.spotify.com/embed/iframe-api/v1'; s.onerror = no; document.head.append(s); setTimeout(no, 12000); }).catch(e => { spotify = null; throw e; });
+async function carte() {
+  const box = $('.lecteur'), A = await api();
+  const essai = () => new Promise(ok => { const d = document.createElement('div'); $('.pochette', box).replaceChildren(d); A.createController(d, { uri: FACE[disque.i].uri, width: '100%', height: 80, theme: 'dark' }, c => { c.addListener('ready', () => ok(c)); c.addListener('playback_update', e => c === disque.api?.ctl && heard(e.data)); }); setTimeout(ok, 8000, null); });
+  const c = await essai() || disque.on && await essai(); if (!c) throw 0;   // Spotify est parfois lent : un deuxième essai avant d'abandonner
+  return { ctl: c, play: () => c.play(), resume: () => c.resume(), pause: () => c.pause(), seek: t => c.seek(t), load: () => c.loadUri(FACE[disque.i].uri) };
+}
+if (!chezMoi) { card.classList.add('spotify'); $('.lecteur').innerHTML = '<div class="pochette"></div><button type="button" aria-label="Passer au morceau suivant" title="Morceau suivant"><svg class="i" aria-hidden="true"><use href="#i-passer"/></svg></button>'; $('.lecteur button').onclick = () => disque.api && nextDisc(); }
 const tell = t => { $('p', card).textContent = t; };
 // pause venue d'ailleurs (casque, touche du clavier) : la platine propose de reprendre
 const halt = v => { if (disque.halt === v) return; disque.halt = v; root.classList.toggle('disc-halt', v); label(); };
 const turn = () => { if (!disque.on) return startDisc(); if (!disque.halt) return stopDisc(); halt(false); disque.api.resume(); };
-const label = () => { const t = disque.halt ? 'Reprendre le disque' : disque.on ? 'Arrêter le disque' : 'Mettre un disque'; $('span', deck).textContent = $('[data-act=disc] span').textContent = t; deck.setAttribute('aria-label', t); };
+const label = () => { const t = disque.halt ? 'Reprendre le disque' : disque.on ? 'Arrêter le disque' : 'Mettre un disque'; $('span', deck).textContent = $('[data-act=disc] span').textContent = t; deck.setAttribute('aria-label', disque.on || chezMoi ? t : `${t}, avec le lecteur Spotify`); };
 const nextDisc = () => { if (!disque.on || disque.hush) return; clearTimeout(disque.end); disque.playing = false; halt(false); disque.i = (disque.i + 1) % FACE.length; disque.sought = false; disque.late = performance.now() + 6000; disque.api.load(); disque.api.play(); armTo(HELD); };   // fin du morceau : la pointe se lève, le suivant arrive
 function heard({ isPaused, isBuffering, position, duration }) {
   if (!disque.on) return; const was = disque.playing;
@@ -621,8 +626,10 @@ function heard({ isPaused, isBuffering, position, duration }) {
 }
 async function startDisc() {
   disque.on = true; disque.hush = false; halt(false); label(); setSound(true); root.classList.add('disc-on'); tell(''); tween('card', 1, 500); layout(); tween('discV', 1, 1100, E.io);
-  const c = disque.api ??= lecteur(); await armTo(HELD); if (!disque.on) return; duck(); if (disque.hush) return; disque.begun ? c.resume() : c.play(); disque.begun = true;
-  disque.t = setTimeout(() => { if (disque.on && !disque.playing && !disque.hush) tell('Le disque arrive…'); }, 2500);   // connexion lente
+  try {
+    const [c] = await Promise.all([disque.api ?? (disque.wait ??= Promise.resolve(chezMoi ? lecteur() : carte()).catch(e => { disque.wait = null; throw e; })), armTo(HELD)]); disque.api ??= c; if (!disque.on) return; duck(); if (disque.hush) return; disque.begun ? c.resume() : c.play(); disque.begun = true;
+    disque.t = setTimeout(() => { if (disque.on && !disque.playing && !disque.hush) tell(chezMoi ? 'Le disque arrive…' : 'Appuie sur lecture pour lancer le disque.'); }, 3500);   // certains navigateurs exigent un clic dans le lecteur
+  } catch { if (disque.on) tell('Spotify ne répond pas. Réessaie dans un instant.'); }
 }
 function stopDisc() {
   if (!disque.on) return; disque.on = disque.playing = false; halt(false); clearTimeout(disque.t); clearTimeout(disque.end); label(); disque.api?.pause(); root.classList.remove('disc-on'); tween('card', 0, 400); layout(); armTo(0); wait(1500).then(() => disque.on || tween('discV', 0, 1600, E.out));
